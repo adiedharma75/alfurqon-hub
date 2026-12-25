@@ -314,6 +314,94 @@
       font-weight: 600;
     }
 
+    /* Jadwal Puasa Ayyamul Bidh */
+    .ayyamul-card {
+      background: linear-gradient(135deg, #0b4d16 0%, #06330e 55%, #031f07 100%);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+    }
+    .ayyamul-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ayyamul-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .ayyamul-sub {
+      font-size: 0.68rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      text-align: right;
+    }
+    .ayyamul-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .ayyamul-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(6, 78, 11, 0.45) 100%);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .ayyamul-box.today {
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+    .ayyamul-hijri {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      line-height: 1.2;
+    }
+    .ayyamul-masehi {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+    .ayyamul-day {
+      font-size: 0.62rem;
+      color: #bbf7d0;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .ayyamul-note {
+      margin-top: 7px;
+      font-size: 0.66rem;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.35;
+    }
+    body[data-theme="black-gold"] .ayyamul-card {
+      background: linear-gradient(135deg, #1b170e 0%, #0f0d08 55%, #070604 100%);
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    body[data-theme="black-gold"] .ayyamul-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(36, 29, 9, 0.55) 100%);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+    body[data-theme="blue-gold"] .ayyamul-card {
+      background: linear-gradient(135deg, #103b7a 0%, #0a244f 55%, #05132b 100%);
+      border-color: rgba(250, 204, 21, 0.68);
+    }
+    body[data-theme="blue-gold"] .ayyamul-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(16, 53, 107, 0.55) 100%);
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+
     /* Countdown Ramadhan 1448 H */
     .ramadhan-card {
       background: linear-gradient(135deg, #0b4d16 0%, #06330e 55%, #031f07 100%);
@@ -1445,7 +1533,7 @@
       <div class="hijri-text" id="live-hijri">16 Rajab 1448 H</div>
     </div>
     <div class="header-right" style="margin-left:auto;">
-      <div class="clock-pill font-bakbak" id="live-clock">15:02:02</div>
+      <div class="clock-pill font-bakbak" id="live-clock">15:23:03</div>
     </div>
   </header>
 
@@ -1458,7 +1546,7 @@
         <div class="np-label">Menuju Waktu Shalat</div>
         <div class="np-name" id="next-prayer-name">Ashar</div>
       </div>
-      <div class="np-countdown font-bakbak" id="next-prayer-countdown">00:45:58</div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">00:24:57</div>
     </div>
   </section>
 
@@ -1538,11 +1626,39 @@
           <div class="ramadhan-unit">Jam</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-minutes">57</div>
+          <div class="ramadhan-num font-bakbak" id="rm-minutes">36</div>
           <div class="ramadhan-unit">Menit</div>
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- Jadwal Puasa Ayyamul Bidh (Otomatis) -->
+  <section class="ayyamul-card" id="ayyamul-bidh-card">
+    <div class="ayyamul-top">
+      <div class="ayyamul-title">🌕 Puasa Ayyamul Bidh</div>
+      <div class="ayyamul-sub" id="ayyamul-month-label">13–15 Syaban 1448 H</div>
+    </div>
+    <div class="ayyamul-grid" id="ayyamul-bidh-grid">
+        <div class="ayyamul-box ">
+          <div class="ayyamul-hijri">13 Syaban</div>
+          <div class="ayyamul-masehi">21 Jan 2027</div>
+          <div class="ayyamul-day">Kamis</div>
+        </div>
+      
+        <div class="ayyamul-box ">
+          <div class="ayyamul-hijri">14 Syaban</div>
+          <div class="ayyamul-masehi">22 Jan 2027</div>
+          <div class="ayyamul-day">Jumat</div>
+        </div>
+      
+        <div class="ayyamul-box ">
+          <div class="ayyamul-hijri">15 Syaban</div>
+          <div class="ayyamul-masehi">23 Jan 2027</div>
+          <div class="ayyamul-day">Sabtu</div>
+        </div>
+      </div>
+    <div class="ayyamul-note" id="ayyamul-bidh-note">Jadwal otomatis mengikuti koreksi tanggal Hijriyah (estimasi kalender).</div>
   </section>
 
   <!-- Ringkasan Laporan Keuangan -->
@@ -2460,7 +2576,7 @@
       <button class="btn-close" onclick="closeAllModals()">Tutup</button>
     </div>
     <div class="modal-body">
-      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (15.02.02)</div>
+      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (15.23.03)</div>
 
       <div class="form-row">
         <div class="form-group">
@@ -2868,9 +2984,9 @@
           </div>
           <div class="form-group" style="margin-bottom:0;">
             <label>Nomor WhatsApp</label>
-            <input type="text" value="0812345690" oninput="tempPengurusWaEditor[0].nomor = this.value; autoSaveFromEditor();" placeholder="0812345690">
+            <input type="text" value="08213161545" oninput="tempPengurusWaEditor[0].nomor = this.value; autoSaveFromEditor();" placeholder="0812345690">
           </div>
-          <a class="wa-contact-btn" href="https://wa.me/62812345690" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="wa-contact-btn" href="https://wa.me/628213161545" target="_blank" rel="noopener">💬 WhatsApp</a>
         </div>
       </div>
 
@@ -2932,7 +3048,7 @@
 
   /*__DEFAULT_DATA_START__*/
     const defaultData = {
-  "dataVersion": "ver-1798182122488",
+  "dataVersion": "ver-1798183383774",
   "mosqueName": "Masjid Al-Furqon",
   "city": "Kota Denpasar (WITA)",
   "theme": "blue-gold",
@@ -3056,7 +3172,7 @@
     {
       "bidang": "Ibadah",
       "nama": "Heru Witono",
-      "nomor": "0812345690"
+      "nomor": "08213161545"
     }
   ],
   "liveUrl": "https://youtube.com/@alfurqongatsubarat",
@@ -3545,6 +3661,7 @@
     const ss = String(nextDiff % 60).padStart(2, "0");
 
     updateRamadhanCountdown(now);
+    updateAyyamulBidh(now);
 
     document.getElementById("next-prayer-name").textContent = getDisplayPrayerName(nextName, now);
     document.getElementById("next-prayer-countdown").textContent = `${hh}:${mm}:${ss}`;
@@ -3582,6 +3699,82 @@
     if (manual.includes("ramadhan") || manual.includes("ramadan")) return true;
     const hijriText = getHijriDateConsistent(now, offsetDays).toLowerCase();
     return hijriText.includes("ramadhan");
+  }
+
+  function getHijriParts(date, offsetDays = 0) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() + (Number(offsetDays) || 0));
+    let day = d.getDate();
+    let month = d.getMonth() + 1;
+    let year = d.getFullYear();
+
+    if (month < 3) {
+      year -= 1;
+      month += 12;
+    }
+
+    const a = Math.floor(year / 100);
+    const b = 2 - a + Math.floor(a / 4);
+    const jd = Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + day + b - 1524;
+
+    let l = jd - 1948440 + 10632;
+    const n = Math.floor((l - 1) / 10631);
+    l = l - 10631 * n + 354;
+    const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719))
+            + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+    l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50))
+        - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+    const hMonth = Math.floor((24 * l) / 709);
+    const hDay = l - Math.floor((709 * hMonth) / 24);
+    const hYear = 30 * n + j - 30;
+    return { hDay, hMonth, hYear };
+  }
+
+  function updateAyyamulBidh(now) {
+    const grid = document.getElementById("ayyamul-bidh-grid");
+    const monthLabel = document.getElementById("ayyamul-month-label");
+    const noteEl = document.getElementById("ayyamul-bidh-note");
+    if (!grid || !monthLabel) return;
+
+    const offset = Number(appData.hijriOffset) || 0;
+    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayParts = getHijriParts(todayStart, offset);
+
+    let targetMonth = todayParts.hMonth;
+    let targetYear = todayParts.hYear;
+    if (todayParts.hDay > 15) {
+      targetMonth += 1;
+      if (targetMonth > 12) { targetMonth = 1; targetYear += 1; }
+    }
+
+    let days = [13, 14, 15];
+    if (targetMonth === 9) targetMonth = 10;
+
+    const isDzulhijjah = (targetMonth === 12);
+    if (isDzulhijjah) days = [14, 15, 16];
+
+    const monthName = HIJRI_MONTHS_ID[targetMonth - 1];
+    monthLabel.textContent = `${days[0]}–${days[2]} ${monthName} ${targetYear} H`;
+
+    grid.innerHTML = days.map(hDay => {
+      const gDate = hijriToGregorianDate(targetYear, targetMonth, hDay);
+      gDate.setDate(gDate.getDate() - offset);
+      const isToday = gDate.getTime() === todayStart.getTime();
+      const dayName = gDate.toLocaleDateString("id-ID", { weekday: "long" });
+      const dateStr = gDate.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+      return `
+        <div class="ayyamul-box ${isToday ? 'today' : ''}">
+          <div class="ayyamul-hijri">${hDay} ${monthName}</div>
+          <div class="ayyamul-masehi">${dateStr}</div>
+          <div class="ayyamul-day">${isToday ? '★ Hari Ini' : dayName}</div>
+        </div>
+      `;
+    }).join("");
+
+    if (noteEl) {
+      noteEl.textContent = isDzulhijjah
+        ? "Catatan: 13 Dzulhijjah adalah Hari Tasyrik, puasa digeser ke 14–16 Dzulhijjah."
+        : "Jadwal otomatis mengikuti koreksi tanggal Hijriyah (estimasi kalender).";
+    }
   }
 
   function updateRamadhanCountdown(now) {
