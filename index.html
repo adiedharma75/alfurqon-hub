@@ -2,7 +2,7 @@
 <html lang="id"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#033307">
+  <meta name="theme-color" content="#0a0804">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Al-Furqon Digital Hub">
@@ -1156,9 +1156,129 @@
       margin-top: 8px;
       display: none;
     }
+
+    /* Tema Hitam Gold (dapat dipilih dari Menu Edit) */
+    body[data-theme="black-gold"] {
+      --bg-outer: #050505;
+      --bg-green-top: #1a1508;
+      --bg-green-mid: #0c0a05;
+      --bg-green-bot: #050505;
+      --accent-green: #d4af37;
+      --accent-green-light: #f5d061;
+      --accent-gold: #facc15;
+      --card-dark: #0a0906;
+      --card-border: #a17e22;
+    }
+    body[data-theme="black-gold"] .app-shell {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.18) 0%, transparent 60%),
+        linear-gradient(180deg, #16130b 0%, #0b0906 45%, #040404 100%);
+    }
+    body[data-theme="black-gold"] .app-header,
+    body[data-theme="black-gold"] .hero-banner,
+    body[data-theme="black-gold"] .ramadhan-card,
+    body[data-theme="black-gold"] .rm-slide,
+    body[data-theme="black-gold"] .khatib-card,
+    body[data-theme="black-gold"] .program-pill,
+    body[data-theme="black-gold"] .fin-card-list,
+    body[data-theme="black-gold"] .qris-display,
+    body[data-theme="black-gold"] .modal-sheet {
+      background: linear-gradient(135deg, #1b170e 0%, #0f0d08 55%, #070604 100%);
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    body[data-theme="black-gold"] .program-left {
+      background: linear-gradient(180deg, #211b0c 0%, #0e0b05 100%);
+      border-right-color: var(--accent-gold);
+    }
+    body[data-theme="black-gold"] .fin-row,
+    body[data-theme="black-gold"] .fin-row.income,
+    body[data-theme="black-gold"] .fin-row.highlight {
+      background: linear-gradient(135deg, #1f1a0d 0%, #0e0c06 100%);
+      border-color: rgba(250, 204, 21, 0.5);
+    }
+    body[data-theme="black-gold"] .fin-icon {
+      background: #2b220a;
+      color: var(--accent-gold);
+    }
+    body[data-theme="black-gold"] .prayer-card {
+      border-color: #a17e22;
+      box-shadow: inset 0 1px 6px rgba(250, 204, 21, 0.16), 0 3px 6px rgba(0,0,0,0.6);
+    }
+    body[data-theme="black-gold"] .prayer-card.active {
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, #211b0a 0%, #050402 100%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.42), inset 0 0 8px rgba(250, 204, 21, 0.18);
+    }
+    body[data-theme="black-gold"] .prayer-card .p-name,
+    body[data-theme="black-gold"] .header-left .hijri-text,
+    body[data-theme="black-gold"] .next-prayer-bar .np-name,
+    body[data-theme="black-gold"] .rm-date-hijri {
+      color: #fde047;
+    }
+    body[data-theme="black-gold"] .rm-kultum-type,
+    body[data-theme="black-gold"] .kajian-waktu {
+      background: var(--accent-gold);
+      color: #111111;
+    }
+    body[data-theme="black-gold"] .sound-bar,
+    body[data-theme="black-gold"] .finance-mini,
+    body[data-theme="black-gold"] .kajian-item,
+    body[data-theme="black-gold"] .menu-card,
+    body[data-theme="black-gold"] .ed-kajian-card,
+    body[data-theme="black-gold"] .detail-box,
+    body[data-theme="black-gold"] .qris-bank-info {
+      background: rgba(12, 10, 6, 0.82);
+      border-color: rgba(250, 204, 21, 0.42);
+    }
+    body[data-theme="black-gold"] .kajian-item.upcoming-highlight {
+      background: linear-gradient(135deg, rgba(48, 38, 12, 0.92) 0%, rgba(16, 13, 6, 0.9) 100%);
+      border-color: var(--accent-gold);
+    }
+    body[data-theme="black-gold"] .ramadhan-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(36, 29, 9, 0.55) 100%);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+    body[data-theme="black-gold"] .pill-btn,
+    body[data-theme="black-gold"] .btn-secondary,
+    body[data-theme="black-gold"] .finance-mini .f-btn,
+    body[data-theme="black-gold"] .rm-carousel-btn {
+      background: #1f1a0d;
+      border-color: var(--accent-gold);
+      color: #fef08a;
+    }
+    body[data-theme="black-gold"] .pill-btn.active {
+      background: var(--accent-gold);
+      color: #0a0a0a;
+    }
+    body[data-theme="black-gold"] .bottom-nav {
+      background: #080705;
+      border-top-color: var(--accent-gold);
+    }
+    body[data-theme="black-gold"] .nav-qris-btn {
+      background: linear-gradient(135deg, #2e2610 0%, #141006 55%, #050402 100%);
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.65), 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+    body[data-theme="black-gold"] .form-group input,
+    body[data-theme="black-gold"] .form-group textarea,
+    body[data-theme="black-gold"] .form-group select {
+      background: rgba(0, 0, 0, 0.7);
+      border-color: #a17e22;
+    }
+    body[data-theme="black-gold"] .form-group label,
+    body[data-theme="black-gold"] .kajian-meta strong,
+    body[data-theme="black-gold"] .khatib-card .kh-row strong,
+    body[data-theme="black-gold"] .rm-kultum-box strong {
+      color: #fde047;
+    }
+    body[data-theme="black-gold"] .section-title span.sub-badge {
+      border-color: #a17e22;
+      color: #fef08a;
+    }
+
   </style>
 </head>
-<body>
+<body data-theme="black-gold">
 
 <!-- Toast Notifikasi Masuk Waktu Shalat -->
 <div class="toast-alert" id="prayerToast">
@@ -1178,7 +1298,7 @@
       <div class="hijri-text" id="live-hijri">16 Rajab 1448 H</div>
     </div>
     <div class="header-right" style="margin-left:auto;">
-      <div class="clock-pill font-bakbak" id="live-clock">11:36:34</div>
+      <div class="clock-pill font-bakbak" id="live-clock">11:42:43</div>
     </div>
   </header>
 
@@ -1191,7 +1311,7 @@
         <div class="np-label">Menuju Waktu Shalat</div>
         <div class="np-name" id="next-prayer-name">Shalat Jum'at</div>
       </div>
-      <div class="np-countdown font-bakbak" id="next-prayer-countdown">00:45:26</div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">00:39:17</div>
     </div>
   </section>
 
@@ -1261,7 +1381,7 @@
           <div class="ramadhan-unit">Jam</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-minutes">23</div>
+          <div class="ramadhan-num font-bakbak" id="rm-minutes">17</div>
           <div class="ramadhan-unit">Menit</div>
         </div>
       </div>
@@ -2176,14 +2296,22 @@
 </div>
 
 <!-- Modal Panel Edit Data -->
-<div class="modal-backdrop active" id="editModal" onclick="if(event.target===this) closeAllModals()">
+<div class="modal-backdrop" id="editModal" onclick="if(event.target===this) closeAllModals()">
   <div class="modal-sheet">
     <div class="modal-header">
       <h3>⚙️ Edit Al-Furqon Digital Hub</h3>
       <button class="btn-close" onclick="closeAllModals()">Tutup</button>
     </div>
     <div class="modal-body">
-      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (11.36.34)</div>
+      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (11.42.43)</div>
+
+      <div class="form-group">
+        <label>Tema Warna Aplikasi</label>
+        <select id="ed-theme" onchange="autoSaveFromEditor()">
+          <option value="green-gold">Hijau Gold (Default)</option>
+          <option value="black-gold">Hitam Gold</option>
+        </select>
+      </div>
 
       <div class="form-row">
         <div class="form-group">
@@ -2656,6 +2784,7 @@
     const defaultData = {
   "mosqueName": "Masjid Al-Furqon",
   "city": "Kota Denpasar (WITA)",
+  "theme": "black-gold",
   "tagline": "Pusat Informasi, Jadwal Shalat & Kegiatan Masjid",
   "hijriOffset": 1,
   "hijriManual": "",
@@ -3127,7 +3256,15 @@
     if (ind) ind.textContent = `Hari ke-${currentRmIndex + 1} / 30`;
   }
 
+  function applyTheme() {
+    const t = appData.theme === "black-gold" ? "black-gold" : "green-gold";
+    document.body.setAttribute("data-theme", t);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", t === "black-gold" ? "#0a0804" : "#033307");
+  }
+
   function renderUI() {
+    applyTheme();
     document.getElementById("ui-mosque-name").textContent = appData.mosqueName;
     document.getElementById("ui-city").textContent = appData.city;
     document.getElementById("ui-tagline").textContent = appData.tagline;
@@ -3645,6 +3782,8 @@
 
   function openEditModal() {
     closeAllModals();
+    const edTheme = document.getElementById("ed-theme");
+    if (edTheme) edTheme.value = appData.theme === "black-gold" ? "black-gold" : "green-gold";
     document.getElementById("ed-mosque-name").value = appData.mosqueName;
     document.getElementById("ed-city").value = appData.city;
     document.getElementById("ed-tagline").value = appData.tagline;
@@ -3707,6 +3846,7 @@
   function collectEditorData() {
     appData = {
       ...appData,
+      theme: (document.getElementById("ed-theme") && document.getElementById("ed-theme").value) || "green-gold",
       mosqueName: document.getElementById("ed-mosque-name").value.trim() || defaultData.mosqueName,
       city: document.getElementById("ed-city").value.trim() || defaultData.city,
       tagline: document.getElementById("ed-tagline").value.trim() || defaultData.tagline,
@@ -3825,6 +3965,7 @@
     collectEditorData();
     persistData();
     renderUI();
+    closeAllModals();
 
     const rawHtml = document.documentElement.outerHTML;
     const startMarker = "/*__DEFAULT_DATA_START__*/";
@@ -3868,6 +4009,7 @@
     }
   }
 
+  closeAllModals();
   renderUI();
   setInterval(updateClockAndPrayers, 1000);
 </script>
