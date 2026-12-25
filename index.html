@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0a0804">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Al-Furqon Digital Hub">
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#033307" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Al-Furqon Digital Hub" />
   <title>Al-Furqon Digital Hub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Bakbak+One&amp;family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bakbak+One&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-outer: #011803;
@@ -1276,9 +1277,156 @@
       color: #fef08a;
     }
 
+
+    /* Bar Pilih Tema di Beranda (untuk Jamaah) */
+    .theme-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      font-size: 0.72rem;
+    }
+    .theme-bar .t-label {
+      color: var(--accent-gold);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .theme-bar .t-actions {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Tema Biru Gold */
+    body[data-theme="blue-gold"] {
+      --bg-outer: #030a18;
+      --bg-green-top: #0c2d5e;
+      --bg-green-mid: #081e42;
+      --bg-green-bot: #041024;
+      --accent-green: #3b82f6;
+      --accent-green-light: #60a5fa;
+      --accent-gold: #facc15;
+      --card-dark: #071226;
+      --card-border: #2563eb;
+    }
+    body[data-theme="blue-gold"] .app-shell {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.25) 0%, transparent 60%),
+        linear-gradient(180deg, #0d3269 0%, #081e42 45%, #041024 100%);
+    }
+    body[data-theme="blue-gold"] .app-header,
+    body[data-theme="blue-gold"] .hero-banner,
+    body[data-theme="blue-gold"] .ramadhan-card,
+    body[data-theme="blue-gold"] .rm-slide,
+    body[data-theme="blue-gold"] .khatib-card,
+    body[data-theme="blue-gold"] .program-pill,
+    body[data-theme="blue-gold"] .fin-card-list,
+    body[data-theme="blue-gold"] .qris-display,
+    body[data-theme="blue-gold"] .modal-sheet {
+      background: linear-gradient(135deg, #103b7a 0%, #0a244f 55%, #05132b 100%);
+      border-color: rgba(250, 204, 21, 0.68);
+    }
+    body[data-theme="blue-gold"] .program-left {
+      background: linear-gradient(180deg, #0e356d 0%, #071c3d 100%);
+      border-right-color: var(--accent-gold);
+    }
+    body[data-theme="blue-gold"] .fin-row,
+    body[data-theme="blue-gold"] .fin-row.income,
+    body[data-theme="blue-gold"] .fin-row.highlight {
+      background: linear-gradient(135deg, #123f82 0%, #0a254f 100%);
+      border-color: rgba(96, 165, 250, 0.5);
+    }
+    body[data-theme="blue-gold"] .fin-icon {
+      background: #0a254f;
+      color: var(--accent-gold);
+    }
+    body[data-theme="blue-gold"] .prayer-card {
+      border-color: #2563eb;
+      box-shadow: inset 0 1px 6px rgba(59, 130, 246, 0.2), 0 3px 6px rgba(0,0,0,0.5);
+    }
+    body[data-theme="blue-gold"] .prayer-card.active {
+      border-color: var(--accent-gold);
+      background: linear-gradient(180deg, #12356b 0%, #040d1d 100%);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.4), inset 0 0 8px rgba(59, 130, 246, 0.25);
+    }
+    body[data-theme="blue-gold"] .prayer-card .p-name,
+    body[data-theme="blue-gold"] .header-left .hijri-text,
+    body[data-theme="blue-gold"] .next-prayer-bar .np-name,
+    body[data-theme="blue-gold"] .rm-date-hijri {
+      color: #93c5fd;
+    }
+    body[data-theme="blue-gold"] .rm-kultum-type,
+    body[data-theme="blue-gold"] .kajian-waktu {
+      background: #60a5fa;
+      color: #082f49;
+    }
+    body[data-theme="blue-gold"] .sound-bar,
+    body[data-theme="blue-gold"] .theme-bar,
+    body[data-theme="blue-gold"] .finance-mini,
+    body[data-theme="blue-gold"] .kajian-item,
+    body[data-theme="blue-gold"] .menu-card,
+    body[data-theme="blue-gold"] .ed-kajian-card,
+    body[data-theme="blue-gold"] .detail-box,
+    body[data-theme="blue-gold"] .qris-bank-info {
+      background: rgba(6, 20, 44, 0.82);
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+    body[data-theme="blue-gold"] .kajian-item.upcoming-highlight {
+      background: linear-gradient(135deg, rgba(22, 66, 133, 0.92) 0%, rgba(10, 34, 72, 0.9) 100%);
+      border-color: var(--accent-gold);
+    }
+    body[data-theme="blue-gold"] .ramadhan-box {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(16, 53, 107, 0.55) 100%);
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+    body[data-theme="blue-gold"] .pill-btn,
+    body[data-theme="blue-gold"] .btn-secondary,
+    body[data-theme="blue-gold"] .finance-mini .f-btn,
+    body[data-theme="blue-gold"] .rm-carousel-btn {
+      background: #0e356d;
+      border-color: #60a5fa;
+      color: #dbeafe;
+    }
+    body[data-theme="blue-gold"] .pill-btn.active {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #082f49;
+    }
+    body[data-theme="blue-gold"] .bottom-nav {
+      background: #041024;
+      border-top-color: var(--accent-gold);
+    }
+    body[data-theme="blue-gold"] .nav-qris-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0c2d5e 100%);
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 12px rgba(59, 130, 246, 0.4);
+    }
+    body[data-theme="blue-gold"] .form-group input,
+    body[data-theme="blue-gold"] .form-group textarea,
+    body[data-theme="blue-gold"] .form-group select {
+      background: rgba(0, 0, 0, 0.65);
+      border-color: #2563eb;
+    }
+    body[data-theme="blue-gold"] .form-group label,
+    body[data-theme="blue-gold"] .kajian-meta strong,
+    body[data-theme="blue-gold"] .khatib-card .kh-row strong,
+    body[data-theme="blue-gold"] .rm-kultum-box strong {
+      color: #bfdbfe;
+    }
+    body[data-theme="blue-gold"] .section-title span.sub-badge {
+      border-color: #2563eb;
+      color: #dbeafe;
+    }
+
   </style>
 </head>
-<body data-theme="black-gold">
+<body>
 
 <!-- Toast Notifikasi Masuk Waktu Shalat -->
 <div class="toast-alert" id="prayerToast">
@@ -1294,24 +1442,24 @@
   <header class="app-header">
     <div class="header-left">
       <h1 id="ui-mosque-name">Masjid Al-Furqon</h1>
-      <div class="date-text" id="live-date">Jumat, 25 Desember 2026</div>
-      <div class="hijri-text" id="live-hijri">16 Rajab 1448 H</div>
+      <div class="date-text" id="live-date">Kamis, 24 Desember 2026</div>
+      <div class="hijri-text" id="live-hijri">15 Rajab 1448 H</div>
     </div>
     <div class="header-right" style="margin-left:auto;">
-      <div class="clock-pill font-bakbak" id="live-clock">11:42:43</div>
+      <div class="clock-pill font-bakbak" id="live-clock">00:00:00</div>
     </div>
   </header>
 
   <!-- Hero Card Al-Furqon Digital Hub -->
   <section class="hero-banner">
     <h2 class="font-bakbak">Al-Furqon Digital Hub</h2>
-    <p id="ui-tagline">Pusat Informasi, Jadwal Shalat &amp; Kegiatan Masjid</p>
+    <p id="ui-tagline">Pusat Informasi, Jadwal Shalat & Kegiatan Jamaah</p>
     <div class="next-prayer-bar">
       <div>
         <div class="np-label">Menuju Waktu Shalat</div>
-        <div class="np-name" id="next-prayer-name">Shalat Jum'at</div>
+        <div class="np-name" id="next-prayer-name">-</div>
       </div>
-      <div class="np-countdown font-bakbak" id="next-prayer-countdown">00:39:17</div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">--:--:--</div>
     </div>
   </section>
 
@@ -1327,61 +1475,43 @@
     </div>
   </div>
 
+  <!-- Pilih Tema Warna di Beranda (dapat diubah jamaah) -->
+  <div class="theme-bar">
+    <span class="t-label">🎨 Tema:</span>
+    <div class="t-actions">
+      <button type="button" class="pill-btn" id="btnThemeGreen" onclick="setTheme('green-gold')">Hijau Gold</button>
+      <button type="button" class="pill-btn" id="btnThemeBlack" onclick="setTheme('black-gold')">Hitam Gold</button>
+      <button type="button" class="pill-btn" id="btnThemeBlue" onclick="setTheme('blue-gold')">Biru Gold</button>
+    </div>
+  </div>
+
   <!-- Bar Jadwal Shalat Setiap Hari (Sesuai Kemenag Kota Denpasar - Tanpa Imsak) -->
   <div class="section-title">
     <span>Jadwal Shalat Kemenag</span>
     <span class="sub-badge" id="ui-city">Kota Denpasar (WITA)</span>
   </div>
   <div class="prayer-grid" id="prayer-grid">
-        <div class="prayer-card ">
-          <div class="p-name">Shubuh</div>
-          <div class="p-time font-bakbak">04:36</div>
-        </div>
-      
-        <div class="prayer-card ">
-          <div class="p-name">Terbit</div>
-          <div class="p-time font-bakbak">05:56</div>
-        </div>
-      
-        <div class="prayer-card active">
-          <div class="p-name">Shalat Jum'at</div>
-          <div class="p-time font-bakbak">12:22</div>
-        </div>
-      
-        <div class="prayer-card ">
-          <div class="p-name">Ashar</div>
-          <div class="p-time font-bakbak">15:48</div>
-        </div>
-      
-        <div class="prayer-card ">
-          <div class="p-name">Maghrib</div>
-          <div class="p-time font-bakbak">18:41</div>
-        </div>
-      
-        <div class="prayer-card ">
-          <div class="p-name">Isya</div>
-          <div class="p-time font-bakbak">19:57</div>
-        </div>
-      </div>
+    <!-- Diisi otomatis oleh JS -->
+  </div>
 
   <!-- Countdown Menuju Ramadhan 1448 H -->
   <section class="ramadhan-card" id="ramadhan-countdown-card">
     <div class="ramadhan-top">
       <div class="ramadhan-title">🌙 Menuju Ramadhan 1448 H</div>
-      <div class="ramadhan-sub" id="ramadhan-target-date">7 Februari 2027</div>
+      <div class="ramadhan-sub" id="ramadhan-target-date">Estimasi 1 Ramadhan 1448 H</div>
     </div>
     <div id="ramadhan-countdown-content">
       <div class="ramadhan-grid">
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-days">43</div>
+          <div class="ramadhan-num font-bakbak" id="rm-days">0</div>
           <div class="ramadhan-unit">Hari</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-hours">12</div>
+          <div class="ramadhan-num font-bakbak" id="rm-hours">00</div>
           <div class="ramadhan-unit">Jam</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-minutes">17</div>
+          <div class="ramadhan-num font-bakbak" id="rm-minutes">00</div>
           <div class="ramadhan-unit">Menit</div>
         </div>
       </div>
@@ -1401,8 +1531,8 @@
   <div class="khatib-card" onclick="openInfoModal('khatib')">
     <div class="kh-badge">🕌 Info Khatib Jum'at</div>
     <div class="kh-row"><strong>Tanggal:</strong> <span id="ui-kh-tanggal">25 Desember 2026</span></div>
-    <div class="kh-row"><strong>Khatib:</strong> <span id="ui-kh-nama">Ustadz Azmi Al Haq, LC</span></div>
-    <div class="kh-row"><strong>Tema:</strong> <span id="ui-kh-tema">Pergantian Waktu Manifestasi Peringatan Allah Ta'ala</span></div>
+    <div class="kh-row"><strong>Khatib:</strong> <span id="ui-kh-nama">Ustadz Arifin</span></div>
+    <div class="kh-row"><strong>Tema:</strong> <span id="ui-kh-tema">Sedekah</span></div>
   </div>
 
   <!-- Info Jadwal Kajian Sepekan -->
@@ -1411,110 +1541,7 @@
       <span>Jadwal Kajian Sepekan</span>
     </div>
     <div class="kajian-list" id="ui-kajian-home-list">
-      <div class="kajian-item upcoming-highlight">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Jum'at</span>
-            <span class="kajian-tanggal"> • 25 Desember 2026</span>
-            <span class="kajian-badge-next">Akan Datang</span>
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz Zainuddin Mudaham, LC<br>
-          <strong>Tema:</strong> Kitab Fiqhul Muyassar
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Sabtu</span>
-            <span class="kajian-tanggal"> • 26 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Shubuh</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz Nur Asyur<br>
-          <strong>Tema:</strong> Kajian Parenting
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Sabtu</span>
-            <span class="kajian-tanggal"> • 26 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz H. Anang Setiono, SE<br>
-          <strong>Tema:</strong> Sirah Para Sahabat Nabi
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Ahad</span>
-            <span class="kajian-tanggal"> • 27 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Shubuh</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustad Muhammad Saknan, LC<br>
-          <strong>Tema:</strong> Efek Sedeqah Bagi Pemberi dan Penerima
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Ahad</span>
-            <span class="kajian-tanggal"> • 27 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ust. Syahrullah Hamid S.Pd.I<br>
-          <strong>Tema:</strong> Mukhtashor Minhajul Qashidin
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Selasa</span>
-            <span class="kajian-tanggal"> • 29 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz Heri Hariadi,LC<br>
-          <strong>Tema:</strong> Fiqih Sunnah karya Sayyid Sabiq
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Rabu</span>
-            <span class="kajian-tanggal"> • 30 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz Husni Abadi, SH<br>
-          <strong>Tema:</strong> Hukum Waris dalam Islam
-        </div>
-      </div>
+      <!-- Diisi otomatis oleh JS -->
     </div>
   </div>
 
@@ -1525,653 +1552,22 @@
       <div class="rm-carousel-title font-bakbak">INFO RAMADHAN 1448 H</div>
       <button type="button" class="rm-carousel-btn" onclick="scrollRamadhanCarousel(1)" aria-label="Berikutnya">›</button>
     </div>
-    <div class="rm-carousel-track" id="ui-ramadhan-carousel" data-listener-bound="1">
-      <div class="rm-slide" data-rm-idx="0">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 7 Februari 2027</div>
-            <div class="rm-date-hijri">1 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="1">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 8 Februari 2027</div>
-            <div class="rm-date-hijri">2 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="2">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 9 Februari 2027</div>
-            <div class="rm-date-hijri">3 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="3">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 10 Februari 2027</div>
-            <div class="rm-date-hijri">4 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="4">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 11 Februari 2027</div>
-            <div class="rm-date-hijri">5 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="5">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 12 Februari 2027</div>
-            <div class="rm-date-hijri">6 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="6">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 13 Februari 2027</div>
-            <div class="rm-date-hijri">7 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="7">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 14 Februari 2027</div>
-            <div class="rm-date-hijri">8 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="8">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 15 Februari 2027</div>
-            <div class="rm-date-hijri">9 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="9">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 16 Februari 2027</div>
-            <div class="rm-date-hijri">10 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="10">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 17 Februari 2027</div>
-            <div class="rm-date-hijri">11 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="11">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 18 Februari 2027</div>
-            <div class="rm-date-hijri">12 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="12">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 19 Februari 2027</div>
-            <div class="rm-date-hijri">13 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="13">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 20 Februari 2027</div>
-            <div class="rm-date-hijri">14 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="14">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 21 Februari 2027</div>
-            <div class="rm-date-hijri">15 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="15">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 22 Februari 2027</div>
-            <div class="rm-date-hijri">16 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="16">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 23 Februari 2027</div>
-            <div class="rm-date-hijri">17 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="17">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 24 Februari 2027</div>
-            <div class="rm-date-hijri">18 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="18">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 25 Februari 2027</div>
-            <div class="rm-date-hijri">19 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="19">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 26 Februari 2027</div>
-            <div class="rm-date-hijri">20 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="20">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 27 Februari 2027</div>
-            <div class="rm-date-hijri">21 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="21">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 28 Februari 2027</div>
-            <div class="rm-date-hijri">22 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="22">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 1 Maret 2027</div>
-            <div class="rm-date-hijri">23 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="23">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Selasa, 2 Maret 2027</div>
-            <div class="rm-date-hijri">24 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="24">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Rabu, 3 Maret 2027</div>
-            <div class="rm-date-hijri">25 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="25">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Kamis, 4 Maret 2027</div>
-            <div class="rm-date-hijri">26 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="26">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Jumat, 5 Maret 2027</div>
-            <div class="rm-date-hijri">27 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="27">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Sabtu, 6 Maret 2027</div>
-            <div class="rm-date-hijri">28 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="28">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Minggu, 7 Maret 2027</div>
-            <div class="rm-date-hijri">29 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div>
-      <div class="rm-slide" data-rm-idx="29">
-        <div class="rm-slide-head">
-          <div class="rm-dates">
-            <div class="rm-date-masehi">Senin, 8 Maret 2027</div>
-            <div class="rm-date-hijri">30 Ramadhan 1448 H</div>
-          </div>
-        </div>
-        <div class="rm-kultum-stack">
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM SHUBUH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-          <div class="rm-kultum-box">
-            <span class="rm-kultum-type">KULTUM TARAWIH</span><br>
-            <strong>Penceramah:</strong> -<br>
-            <strong>Tema:</strong> -
-          </div>
-        </div>
-      </div></div>
+    <div class="rm-carousel-track" id="ui-ramadhan-carousel">
+      <!-- Diisi otomatis oleh JS -->
+    </div>
   </div>
 
   <!-- Info Program & Kegiatan (dipindah setelah Jadwal Kajian Sepekan, hijau gradasi, tanpa icon) -->
   <div class="section-title">
-    <span>Info Program &amp; Kegiatan</span>
+    <span>Info Program & Kegiatan</span>
   </div>
   <div class="program-list" id="ui-program-home-list">
-      <div class="program-pill">
-        <div class="program-left">
-          <div class="program-title">Belajar Al Qur'an:</div>
-        </div>
-        <div class="program-right">Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya.</div>
-      </div>
-    
-      <div class="program-pill">
-        <div class="program-left">
-          <div class="program-title">Kajian Rutin Ummahat:</div>
-        </div>
-        <div class="program-right">Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”.</div>
-      </div>
-    
-      <div class="program-pill">
-        <div class="program-left">
-          <div class="program-title">Tahsinul Qur'an Ummahat:</div>
-        </div>
-        <div class="program-right">Senin, Kamis dan Sabtu, 10.00–12.00 WITA bersama Ustadzah Ningsih.</div>
-      </div>
-    
-      <div class="program-pill">
-        <div class="program-left">
-          <div class="program-title">TPQ Masjid Al Furqon:</div>
-        </div>
-        <div class="program-right">Senin–Jum'at ba'da Ashar dan ba'da Maghrib.</div>
-      </div>
-    
-      <div class="program-pill">
-        <div class="program-left">
-          <div class="program-title">Kajian Mualaf:</div>
-        </div>
-        <div class="program-right">Tidak ada kajian pekan ini</div>
-      </div>
-    </div>
+    <!-- Diisi otomatis oleh JS -->
+  </div>
 
   <!-- Grid Menu Informasi -->
   <div class="section-title">
-    <span>Menu Layanan &amp; Informasi</span>
+    <span>Menu Layanan & Informasi</span>
   </div>
   <div class="menu-grid">
     <div class="menu-card" onclick="openInfoModal('jadwal')">
@@ -2185,27 +1581,27 @@
       <div class="menu-icon">📖</div>
       <div class="menu-text">
         <h3>Jadwal Kajian</h3>
-        <p>Tambah &amp; lihat kajian</p>
+        <p>Tambah & lihat kajian</p>
       </div>
     </div>
     <div class="menu-card" onclick="openInfoModal('khatib')">
       <div class="menu-icon">🕌</div>
       <div class="menu-text">
         <h3>Khatib Jum'at</h3>
-        <p>Tanggal, khatib &amp; tema</p>
+        <p>Tanggal, khatib & tema</p>
       </div>
     </div>
     <div class="menu-card" onclick="openInfoModal('program')">
       <div class="menu-icon">📋</div>
       <div class="menu-text">
         <h3>Info Program</h3>
-        <p>Tambah &amp; edit program</p>
+        <p>Tambah & edit program</p>
       </div>
     </div>
     <div class="menu-card" onclick="openInfoModal('infaq')">
       <div class="menu-icon">💚</div>
       <div class="menu-text">
-        <h3>Infaq &amp; Sedekah</h3>
+        <h3>Infaq & Sedekah</h3>
         <p>QRIS/Rekening Yayasan</p>
       </div>
     </div>
@@ -2220,7 +1616,7 @@
       <div class="menu-icon">📊</div>
       <div class="menu-text">
         <h3>Laporan Keuangan</h3>
-        <p>Saldo, pemasukan &amp; ops</p>
+        <p>Saldo, pemasukan & ops</p>
       </div>
     </div>
     <div class="menu-card" onclick="openInfoModal('kontak')">
@@ -2255,8 +1651,8 @@
     </div>
     <span class="nav-qris-label">QRIS</span>
   </button>
-  <button class="nav-btn" onclick="openInfoModal('keuangan')">
-    <span class="ico">📊</span><span>Keuangan</span>
+  <button class="nav-btn" onclick="openInfoModal('about')">
+    <span class="ico">ℹ️</span><span>About</span>
   </button>
   <button class="nav-btn" onclick="openPasswordModal()">
     <span class="ico">⚙️</span><span>Edit</span>
@@ -2287,9 +1683,9 @@
       </p>
       <div class="form-group">
         <label for="adminPasswordInput">Password</label>
-        <input type="password" id="adminPasswordInput" placeholder="Masukkan password...">
+        <input type="password" id="adminPasswordInput" placeholder="Masukkan password..." />
       </div>
-      <div class="error-msg" id="passwordError" style="display: none;">Password salah. Silakan coba lagi.</div>
+      <div class="error-msg" id="passwordError">Password salah. Silakan coba lagi.</div>
       <button class="btn-gold" onclick="verifyPassword()">Masuk ke Menu Edit</button>
     </div>
   </div>
@@ -2303,384 +1699,84 @@
       <button class="btn-close" onclick="closeAllModals()">Tutup</button>
     </div>
     <div class="modal-body">
-      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (11.42.43)</div>
-
-      <div class="form-group">
-        <label>Tema Warna Aplikasi</label>
-        <select id="ed-theme" onchange="autoSaveFromEditor()">
-          <option value="green-gold">Hijau Gold (Default)</option>
-          <option value="black-gold">Hitam Gold</option>
-        </select>
-      </div>
+      <div class="autosave-badge" id="autosaveStatus">✅ Autosave aktif (tersimpan otomatis)</div>
 
       <div class="form-row">
         <div class="form-group">
           <label>Nama Masjid</label>
-          <input type="text" id="ed-mosque-name" oninput="autoSaveFromEditor()">
+          <input type="text" id="ed-mosque-name" oninput="autoSaveFromEditor()" />
         </div>
         <div class="form-group">
           <label>Lokasi / Kota</label>
-          <input type="text" id="ed-city" oninput="autoSaveFromEditor()">
+          <input type="text" id="ed-city" oninput="autoSaveFromEditor()" />
         </div>
       </div>
 
       <div class="form-group">
         <label>Tagline / Subjudul</label>
-        <input type="text" id="ed-tagline" oninput="autoSaveFromEditor()">
+        <input type="text" id="ed-tagline" oninput="autoSaveFromEditor()" />
       </div>
 
       <div class="form-row">
         <div class="form-group">
           <label>Koreksi Hari Hijriyah (contoh: 0, +1, -1)</label>
-          <input type="number" id="ed-hijri-offset" step="1" min="-3" max="3" oninput="autoSaveFromEditor()">
+          <input type="number" id="ed-hijri-offset" step="1" min="-3" max="3" oninput="autoSaveFromEditor()" />
         </div>
         <div class="form-group">
           <label>Tanggal Hijriyah (Manual / Kosongkan = Otomatis)</label>
-          <input type="text" id="ed-hijri-manual" placeholder="Contoh: 15 Rajab 1448 H" oninput="autoSaveFromEditor()">
+          <input type="text" id="ed-hijri-manual" placeholder="Contoh: 15 Rajab 1448 H" oninput="autoSaveFromEditor()" />
         </div>
       </div>
 
       <div class="section-title" style="margin-top:8px;"><span>Koreksi Waktu Shalat (Menit)</span></div>
       <div class="form-row-3">
-        <div class="form-group"><label>Shubuh</label><input type="number" id="ed-corr-subuh" step="1" min="-30" max="30" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Terbit</label><input type="number" id="ed-corr-terbit" step="1" min="-30" max="30" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Dzuhur</label><input type="number" id="ed-corr-dzuhur" step="1" min="-30" max="30" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Ashar</label><input type="number" id="ed-corr-ashar" step="1" min="-30" max="30" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Maghrib</label><input type="number" id="ed-corr-maghrib" step="1" min="-30" max="30" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Isya</label><input type="number" id="ed-corr-isya" step="1" min="-30" max="30" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Shubuh</label><input type="number" id="ed-corr-subuh" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Terbit</label><input type="number" id="ed-corr-terbit" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Dzuhur</label><input type="number" id="ed-corr-dzuhur" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Ashar</label><input type="number" id="ed-corr-ashar" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Maghrib</label><input type="number" id="ed-corr-maghrib" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Isya</label><input type="number" id="ed-corr-isya" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
       </div>
 
       <div class="section-title" style="margin-top:8px;"><span>Jadwal Shalat Kemenag (Format JJ:MM)</span></div>
       <div class="form-row-3">
-        <div class="form-group"><label>Shubuh</label><input type="time" id="ed-subuh" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Terbit</label><input type="time" id="ed-terbit" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Dzuhur</label><input type="time" id="ed-dzuhur" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Ashar</label><input type="time" id="ed-ashar" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Maghrib</label><input type="time" id="ed-maghrib" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Isya</label><input type="time" id="ed-isya" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Shubuh</label><input type="time" id="ed-subuh" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Terbit</label><input type="time" id="ed-terbit" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Dzuhur</label><input type="time" id="ed-dzuhur" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Ashar</label><input type="time" id="ed-ashar" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Maghrib</label><input type="time" id="ed-maghrib" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Isya</label><input type="time" id="ed-isya" oninput="autoSaveFromEditor()" /></div>
       </div>
 
       <div class="section-title" style="margin-top:8px;"><span>Info Khatib Jum'at</span></div>
-      <div class="form-group"><label>Tanggal</label><input type="text" id="ed-kh-tanggal" placeholder="25 Desember 2026" oninput="autoSaveFromEditor()"></div>
+      <div class="form-group"><label>Tanggal</label><input type="text" id="ed-kh-tanggal" placeholder="25 Desember 2026" oninput="autoSaveFromEditor()" /></div>
       <div class="form-row">
-        <div class="form-group"><label>Khatib</label><input type="text" id="ed-kh-nama" placeholder="Ustadz Arifin" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Tema</label><input type="text" id="ed-kh-tema" placeholder="Sedekah" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Khatib</label><input type="text" id="ed-kh-nama" placeholder="Ustadz Arifin" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Tema</label><input type="text" id="ed-kh-tema" placeholder="Sedekah" oninput="autoSaveFromEditor()" /></div>
       </div>
 
       <div class="section-title" style="margin-top:8px;" id="ed-program-section">
-        <span>Info Program &amp; Kegiatan</span>
+        <span>Info Program & Kegiatan</span>
         <button type="button" class="pill-btn active" onclick="addProgramRowEditor()">+ Tambah Program</button>
       </div>
-      <div id="ed-program-list">
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Program #1</span>
-          <button type="button" class="btn-del" onclick="removeProgramRowEditor(0)">Hapus</button>
-        </div>
-        <div class="form-group">
-          <label>Judul Program</label>
-          <input type="text" value="Belajar Al Qur'an:" oninput="tempProgramEditor[0].title = this.value; autoSaveFromEditor();" placeholder="Kajian Mualaf:">
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[0].desc = this.value; autoSaveFromEditor();">Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya.</textarea>
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Program #2</span>
-          <button type="button" class="btn-del" onclick="removeProgramRowEditor(1)">Hapus</button>
-        </div>
-        <div class="form-group">
-          <label>Judul Program</label>
-          <input type="text" value="Kajian Rutin Ummahat:" oninput="tempProgramEditor[1].title = this.value; autoSaveFromEditor();" placeholder="Kajian Mualaf:">
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[1].desc = this.value; autoSaveFromEditor();">Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”.</textarea>
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Program #3</span>
-          <button type="button" class="btn-del" onclick="removeProgramRowEditor(2)">Hapus</button>
-        </div>
-        <div class="form-group">
-          <label>Judul Program</label>
-          <input type="text" value="Tahsinul Qur'an Ummahat:" oninput="tempProgramEditor[2].title = this.value; autoSaveFromEditor();" placeholder="Kajian Mualaf:">
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[2].desc = this.value; autoSaveFromEditor();">Senin, Kamis dan Sabtu, 10.00–12.00 WITA bersama Ustadzah Ningsih.</textarea>
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Program #4</span>
-          <button type="button" class="btn-del" onclick="removeProgramRowEditor(3)">Hapus</button>
-        </div>
-        <div class="form-group">
-          <label>Judul Program</label>
-          <input type="text" value="TPQ Masjid Al Furqon:" oninput="tempProgramEditor[3].title = this.value; autoSaveFromEditor();" placeholder="Kajian Mualaf:">
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[3].desc = this.value; autoSaveFromEditor();">Senin–Jum'at ba'da Ashar dan ba'da Maghrib.</textarea>
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Program #5</span>
-          <button type="button" class="btn-del" onclick="removeProgramRowEditor(4)">Hapus</button>
-        </div>
-        <div class="form-group">
-          <label>Judul Program</label>
-          <input type="text" value="Kajian Mualaf:" oninput="tempProgramEditor[4].title = this.value; autoSaveFromEditor();" placeholder="Kajian Mualaf:">
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[4].desc = this.value; autoSaveFromEditor();">Tidak ada kajian pekan ini</textarea>
-        </div>
-      </div>
-    </div>
+      <div id="ed-program-list"></div>
 
       <div class="section-title" style="margin-top:8px;">
         <span>Jadwal Kajian Sepekan</span>
         <button type="button" class="pill-btn active" onclick="addKajianRowEditor()">+ Tambah Kajian</button>
       </div>
-      <div id="ed-kajian-list">
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #1</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(0)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Jum'at" oninput="tempKajianEditor[0].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="25 Desember 2026" oninput="tempKajianEditor[0].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[0].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ustadz Zainuddin Mudaham, LC" oninput="tempKajianEditor[0].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Kitab Fiqhul Muyassar" oninput="tempKajianEditor[0].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #2</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(1)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Sabtu" oninput="tempKajianEditor[1].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="26 Desember 2026" oninput="tempKajianEditor[1].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Shubuh" oninput="tempKajianEditor[1].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ustadz Nur Asyur" oninput="tempKajianEditor[1].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Kajian Parenting" oninput="tempKajianEditor[1].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #3</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(2)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Sabtu" oninput="tempKajianEditor[2].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="26 Desember 2026" oninput="tempKajianEditor[2].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[2].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ustadz H. Anang Setiono, SE" oninput="tempKajianEditor[2].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Sirah Para Sahabat Nabi" oninput="tempKajianEditor[2].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #4</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(3)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Ahad" oninput="tempKajianEditor[3].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="27 Desember 2026" oninput="tempKajianEditor[3].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Shubuh" oninput="tempKajianEditor[3].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ustad Muhammad Saknan, LC" oninput="tempKajianEditor[3].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Efek Sedeqah Bagi Pemberi dan Penerima" oninput="tempKajianEditor[3].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #5</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(4)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Ahad" oninput="tempKajianEditor[4].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="27 Desember 2026" oninput="tempKajianEditor[4].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[4].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ust. Syahrullah Hamid S.Pd.I" oninput="tempKajianEditor[4].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Mukhtashor Minhajul Qashidin" oninput="tempKajianEditor[4].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #6</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(5)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Selasa" oninput="tempKajianEditor[5].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="29 Desember 2026" oninput="tempKajianEditor[5].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[5].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ustadz Heri Hariadi,LC" oninput="tempKajianEditor[5].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Fiqih Sunnah karya Sayyid Sabiq" oninput="tempKajianEditor[5].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #7</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(6)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Rabu" oninput="tempKajianEditor[6].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="30 Desember 2026" oninput="tempKajianEditor[6].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[6].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ustadz Husni Abadi, SH" oninput="tempKajianEditor[6].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Hukum Waris dalam Islam" oninput="tempKajianEditor[6].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    </div>
+      <div id="ed-kajian-list"></div>
 
       <div class="section-title" style="margin-top:8px;"><span>Laporan Keuangan</span></div>
       <div class="form-row">
-        <div class="form-group"><label>Saldo Awal (Rp)</label><input type="number" id="ed-saldo-awal" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Pemasukan (Rp)</label><input type="number" id="ed-pemasukan" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Pengeluaran (Rp)</label><input type="number" id="ed-pengeluaran" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Saldo Akhir (Rp)</label><input type="number" id="ed-saldo-akhir" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Saldo Awal (Rp)</label><input type="number" id="ed-saldo-awal" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Pemasukan (Rp)</label><input type="number" id="ed-pemasukan" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Pengeluaran (Rp)</label><input type="number" id="ed-pengeluaran" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Saldo Akhir (Rp)</label><input type="number" id="ed-saldo-akhir" oninput="autoSaveFromEditor()" /></div>
       </div>
       <div class="form-group">
         <label>Kebutuhan Operasional s/d Akhir Bulan (Rp)</label>
-        <input type="number" id="ed-kebutuhan" oninput="autoSaveFromEditor()">
+        <input type="number" id="ed-kebutuhan" oninput="autoSaveFromEditor()" />
       </div>
 
       <div class="section-title" style="margin-top:8px;"><span>QRIS/Rekening Yayasan</span></div>
@@ -2690,10 +1786,10 @@
           🔒 Kode QRIS sudah terpasang permanen dan tidak dapat diubah.
         </div>
       </div>
-      <div class="form-group"><label>Nama Bank</label><input type="text" id="ed-bank-name" placeholder="CIMB Niaga Syariah" oninput="autoSaveFromEditor()"></div>
+      <div class="form-group"><label>Nama Bank</label><input type="text" id="ed-bank-name" placeholder="CIMB Niaga Syariah" oninput="autoSaveFromEditor()" /></div>
       <div class="form-row">
-        <div class="form-group"><label>Nomor Rekening</label><input type="text" id="ed-bank-num" placeholder="762110477700" oninput="autoSaveFromEditor()"></div>
-        <div class="form-group"><label>Atas Nama</label><input type="text" id="ed-bank-holder" placeholder="Yayasan Al Furqon" oninput="autoSaveFromEditor()"></div>
+        <div class="form-group"><label>Nomor Rekening</label><input type="text" id="ed-bank-num" placeholder="762110477700" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Atas Nama</label><input type="text" id="ed-bank-holder" placeholder="Yayasan Al Furqon" oninput="autoSaveFromEditor()" /></div>
       </div>
       <div class="form-group"><label>Keterangan Infaq</label><textarea id="ed-infaq" rows="2" oninput="autoSaveFromEditor()"></textarea></div>
 
@@ -2701,36 +1797,14 @@
         <span>Kontak WhatsApp Pengurus</span>
         <button type="button" class="pill-btn active" onclick="addPengurusWaEditor()">+ Tambah Kontak</button>
       </div>
-      <div id="ed-pengurus-wa-list">
-        <div class="ed-kajian-card">
-          <div class="ed-kajian-head">
-            <span>Pengurus #1</span>
-            <button type="button" class="btn-del" onclick="removePengurusWaEditor(0)">Hapus</button>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Bidang</label>
-              <input type="text" value="Ibadah" oninput="tempPengurusWaEditor[0].bidang = this.value; autoSaveFromEditor();" placeholder="Ibadah">
-            </div>
-            <div class="form-group">
-              <label>Nama</label>
-              <input type="text" value="Heru Witono" oninput="tempPengurusWaEditor[0].nama = this.value; autoSaveFromEditor();" placeholder="Heru Witono">
-            </div>
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label>Nomor WhatsApp</label>
-            <input type="text" value="08213161545" oninput="tempPengurusWaEditor[0].nomor = this.value; autoSaveFromEditor();" placeholder="0812345690">
-          </div>
-          <a class="wa-contact-btn" href="https://wa.me/628213161545" target="_blank" rel="noopener">💬 WhatsApp</a>
-        </div>
-      </div>
+      <div id="ed-pengurus-wa-list"></div>
 
       <div class="section-title" style="margin-top:8px;"><span>Konten Lainnya</span></div>
       <div class="form-group"><label>Info Buka Puasa / Takjil</label><textarea id="ed-bukber" rows="2" oninput="autoSaveFromEditor()"></textarea></div>
-      <div class="form-group"><label>Link Live Streaming (URL)</label><input type="url" id="ed-live-url" oninput="autoSaveFromEditor()"></div>
-      <div class="form-group"><label>Nomor WhatsApp Takmir (contoh: 6281234567890)</label><input type="text" id="ed-wa" oninput="autoSaveFromEditor()"></div>
+      <div class="form-group"><label>Link Live Streaming (URL)</label><input type="url" id="ed-live-url" oninput="autoSaveFromEditor()" /></div>
+      <div class="form-group"><label>Nomor WhatsApp Takmir (contoh: 6281234567890)</label><input type="text" id="ed-wa" oninput="autoSaveFromEditor()" /></div>
 
-      <button class="btn-gold" onclick="saveData()">💾 Simpan &amp; Tutup</button>
+      <button class="btn-gold" onclick="saveData()">💾 Simpan & Tutup</button>
       <button class="btn-secondary" onclick="exportUpdatedHtml()">📥 Download index.html (Siap Upload ke GitHub / Vercel)</button>
       <button class="btn-secondary" onclick="resetDefaultData()">🔄 Reset ke Data Default</button>
     </div>
@@ -2781,137 +1855,75 @@
   }
 
   /*__DEFAULT_DATA_START__*/
-    const defaultData = {
-  "mosqueName": "Masjid Al-Furqon",
-  "city": "Kota Denpasar (WITA)",
-  "theme": "black-gold",
-  "tagline": "Pusat Informasi, Jadwal Shalat & Kegiatan Masjid",
-  "hijriOffset": 1,
-  "hijriManual": "",
-  "prayerCorrections": {
-    "Subuh": 0,
-    "Terbit": 0,
-    "Dzuhur": 0,
-    "Ashar": 0,
-    "Maghrib": 0,
-    "Isya": 0
-  },
-  "prayers": {
-    "Subuh": "04:36",
-    "Terbit": "05:56",
-    "Dzuhur": "12:22",
-    "Ashar": "15:48",
-    "Maghrib": "18:41",
-    "Isya": "19:57"
-  },
-  "iqamah": {
-    "Subuh": "+10 mnt",
-    "Terbit": "Penanda",
-    "Dzuhur": "+10 mnt",
-    "Ashar": "+10 mnt",
-    "Maghrib": "+7 mnt",
-    "Isya": "+10 mnt"
-  },
-  "saldoAwal": 8304000,
-  "pemasukan": 21383838,
-  "pengeluaran": 17828000,
-  "saldoAkhir": 9559200,
-  "kebutuhanOperasional": 24250000,
-  "khatibJumat": {
-    "tanggal": "25 Desember 2026",
-    "khatib": "Ustadz Azmi Al Haq, LC",
-    "tema": "Pergantian Waktu Manifestasi Peringatan Allah Ta'ala"
-  },
-  "programRutin": [
-    {
-      "title": "Belajar Al Qur'an:",
-      "desc": "Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya."
+  const defaultData = {
+    mosqueName: "Masjid Al-Furqon",
+    city: "Kota Denpasar (WITA)",
+    theme: "green-gold",
+    tagline: "Pusat Informasi, Jadwal Shalat & Kegiatan Jamaah",
+    hijriOffset: 0,
+    hijriManual: "",
+    prayerCorrections: {
+      Subuh: 0,
+      Terbit: 0,
+      Dzuhur: 0,
+      Ashar: 0,
+      Maghrib: 0,
+      Isya: 0
     },
-    {
-      "title": "Kajian Rutin Ummahat:",
-      "desc": "Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”."
+    prayers: {
+      Subuh: "04:36",
+      Terbit: "05:56",
+      Dzuhur: "12:22",
+      Ashar: "15:48",
+      Maghrib: "18:41",
+      Isya: "19:57"
     },
-    {
-      "title": "Tahsinul Qur'an Ummahat:",
-      "desc": "Senin, Kamis dan Sabtu, 10.00–12.00 WITA bersama Ustadzah Ningsih."
+    iqamah: {
+      Subuh: "+10 mnt",
+      Terbit: "Penanda",
+      Dzuhur: "+10 mnt",
+      Ashar: "+10 mnt",
+      Maghrib: "+7 mnt",
+      Isya: "+10 mnt"
     },
-    {
-      "title": "TPQ Masjid Al Furqon:",
-      "desc": "Senin–Jum'at ba'da Ashar dan ba'da Maghrib."
+    saldoAwal: 8304000,
+    pemasukan: 21383838,
+    pengeluaran: 17828000,
+    saldoAkhir: 9559200,
+    kebutuhanOperasional: 24250000,
+    khatibJumat: {
+      tanggal: "25 Desember 2026",
+      khatib: "Ustadz Arifin",
+      tema: "Sedekah"
     },
-    {
-      "title": "Kajian Mualaf:",
-      "desc": "Tidak ada kajian pekan ini"
-    }
-  ],
-  "kajianSepekan": [
-    {
-      "hari": "Hari Jum'at",
-      "tanggal": "25 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz Zainuddin Mudaham, LC",
-      "tema": "Kitab Fiqhul Muyassar"
-    },
-    {
-      "hari": "Hari Sabtu",
-      "tanggal": "26 Desember 2026",
-      "waktu": "Ba'da Shubuh",
-      "pemateri": "Ustadz Nur Asyur",
-      "tema": "Kajian Parenting"
-    },
-    {
-      "hari": "Hari Sabtu",
-      "tanggal": "26 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz H. Anang Setiono, SE",
-      "tema": "Sirah Para Sahabat Nabi"
-    },
-    {
-      "hari": "Hari Ahad",
-      "tanggal": "27 Desember 2026",
-      "waktu": "Ba'da Shubuh",
-      "pemateri": "Ustad Muhammad Saknan, LC",
-      "tema": "Efek Sedeqah Bagi Pemberi dan Penerima"
-    },
-    {
-      "hari": "Hari Ahad",
-      "tanggal": "27 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ust. Syahrullah Hamid S.Pd.I",
-      "tema": "Mukhtashor Minhajul Qashidin"
-    },
-    {
-      "hari": "Hari Selasa",
-      "tanggal": "29 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz Heri Hariadi,LC",
-      "tema": "Fiqih Sunnah karya Sayyid Sabiq"
-    },
-    {
-      "hari": "Hari Rabu",
-      "tanggal": "30 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz Husni Abadi, SH",
-      "tema": "Hukum Waris dalam Islam"
-    }
-  ],
-  "bankName": "CIMB Niaga Syariah",
-  "bankNum": "762110477700",
-  "bankHolder": "Yayasan Al Furqon",
-  "qrisImg": LOCKED_QRIS_IMG,
-  "bukber": "Penyediaan takjil & kegiatan buka bersama dilaksanakan di serambi masjid. Jamaah yang ingin berpartisipasi sebagai donatur dapat menghubungi takmir.",
-  "infaq": "Silakan scan kode QRIS atau transfer ke rekening resmi Yayasan Al Furqon di bawah ini.",
-  "pengurusWa": [
-    {
-      "bidang": "Ibadah",
-      "nama": "Heru Witono",
-      "nomor": "08213161545"
-    }
-  ],
-  "liveUrl": "https://youtube.com/@alfurqongatsubarat",
-  "wa": "082341776622"
-};
-    /*__DEFAULT_DATA_END__*/
+    programRutin: [
+      { title: "Belajar Al Qur'an:", desc: "Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya." },
+      { title: "Kajian Rutin Ummahat:", desc: "Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”." },
+      { title: "Tahsinul Qur'an Ummahat:", desc: "Senin, Kamis dan Sabtu, 10.00–12.00 WITA bersama Ustadzah Ningsih." },
+      { title: "TPQ Masjid Al Furqon:", desc: "Senin–Jum'at ba'da Ashar dan ba'da Maghrib." },
+      { title: "Kajian Mualaf:", desc: "Jadwal dan materi dapat ditambahkan oleh pengurus melalui Menu Edit." }
+    ],
+    kajianSepekan: [
+      { hari: "Hari Jum'at", tanggal: "25 Desember 2026", waktu: "Ba'da Maghrib", pemateri: "Ustadz Arifin", tema: "Sirah Nabawiyah" },
+      { hari: "Hari Sabtu", tanggal: "26 Desember 2026", waktu: "Ba'da Shubuh", pemateri: "Ustadz Nur Asyur", tema: "Kajian Parenting" },
+      { hari: "Hari Ahad", tanggal: "27 Desember 2026", waktu: "Ba'da Shubuh", pemateri: "Ustadz Salman Al-Farisi", tema: "Tazkiyatun Nafs" },
+      { hari: "Hari Selasa", tanggal: "29 Desember 2026", waktu: "Ba'da Maghrib", pemateri: "Ustadz Ahmad Fauzi", tema: "Fiqih Ibadah" },
+      { hari: "Hari Rabu", tanggal: "30 Desember 2026", waktu: "Ba'da Maghrib", pemateri: "Ustadz Rahmat Hidayat", tema: "Tafsir Juz Amma" }
+    ],
+    bankName: "CIMB Niaga Syariah",
+    bankNum: "762110477700",
+    bankHolder: "Yayasan Al Furqon",
+    qrisImg: LOCKED_QRIS_IMG,
+    bukber: "Penyediaan takjil & kegiatan buka bersama dilaksanakan di serambi masjid. Jamaah yang ingin berpartisipasi sebagai donatur dapat menghubungi takmir.",
+    infaq: "Silakan scan kode QRIS atau transfer ke rekening resmi Yayasan Al Furqon di bawah ini.",
+    pengurusWa: [
+      { bidang: "Ibadah", nama: "Heru Witono", nomor: "0812345690" }
+    ],
+    liveUrl: "https://youtube.com/",
+    wa: "6281234567890"
+  };
+
+  /*__DEFAULT_DATA_END__*/
   function ensureKajianMualaf(list) {
     const arr = Array.isArray(list) ? list : JSON.parse(JSON.stringify(defaultData.programRutin));
     const hasMualaf = arr.some(item => String(item.title || "").toLowerCase().includes("mualaf"));
@@ -3256,11 +2268,27 @@
     if (ind) ind.textContent = `Hari ke-${currentRmIndex + 1} / 30`;
   }
 
+  function setTheme(themeName) {
+    const allowed = ["green-gold", "black-gold", "blue-gold"];
+    appData.theme = allowed.includes(themeName) ? themeName : "green-gold";
+    persistData();
+    applyTheme();
+  }
+
   function applyTheme() {
-    const t = appData.theme === "black-gold" ? "black-gold" : "green-gold";
+    const allowed = ["green-gold", "black-gold", "blue-gold"];
+    const t = allowed.includes(appData.theme) ? appData.theme : "green-gold";
     document.body.setAttribute("data-theme", t);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute("content", t === "black-gold" ? "#0a0804" : "#033307");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", t === "black-gold" ? "#0a0804" : (t === "blue-gold" ? "#081e42" : "#033307"));
+    }
+    const bg = document.getElementById("btnThemeGreen");
+    const bk = document.getElementById("btnThemeBlack");
+    const bb = document.getElementById("btnThemeBlue");
+    if (bg) bg.className = "pill-btn" + (t === "green-gold" ? " active" : "");
+    if (bk) bk.className = "pill-btn" + (t === "black-gold" ? " active" : "");
+    if (bb) bb.className = "pill-btn" + (t === "blue-gold" ? " active" : "");
   }
 
   function renderUI() {
@@ -3637,6 +2665,18 @@
             </div>
           </div>`
       },
+      about: {
+        title: "ℹ️ About",
+        body: `
+          <div class="detail-box" style="text-align:center; line-height:1.7;">
+            <strong style="color:var(--accent-gold); font-size:1rem;">Al-Furqon Digital Hub</strong>
+
+            Pusat Informasi, Jadwal Shalat & Kegiatan Masjid Al-Furqon
+
+
+            <strong style="color:#bbf7d0;">Copyright : Putu Marta Adidharma Maryatha - Team Digital Al Furqon (2026)</strong>
+          </div>`
+      },
       kontak: {
         title: "📞 Kontak Pengurus Masjid",
         body: `<p style="margin-bottom:8px;">Hubungi pengurus/takmir Masjid Al-Furqon melalui WhatsApp:</p>
@@ -3782,8 +2822,6 @@
 
   function openEditModal() {
     closeAllModals();
-    const edTheme = document.getElementById("ed-theme");
-    if (edTheme) edTheme.value = appData.theme === "black-gold" ? "black-gold" : "green-gold";
     document.getElementById("ed-mosque-name").value = appData.mosqueName;
     document.getElementById("ed-city").value = appData.city;
     document.getElementById("ed-tagline").value = appData.tagline;
@@ -3846,7 +2884,7 @@
   function collectEditorData() {
     appData = {
       ...appData,
-      theme: (document.getElementById("ed-theme") && document.getElementById("ed-theme").value) || "green-gold",
+      theme: appData.theme || "green-gold",
       mosqueName: document.getElementById("ed-mosque-name").value.trim() || defaultData.mosqueName,
       city: document.getElementById("ed-city").value.trim() || defaultData.city,
       tagline: document.getElementById("ed-tagline").value.trim() || defaultData.tagline,
@@ -4013,6 +3051,5 @@
   renderUI();
   setInterval(updateClockAndPrayers, 1000);
 </script>
-
-
-</body></html>
+</body>
+</html>
