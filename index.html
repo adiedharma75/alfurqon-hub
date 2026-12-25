@@ -375,6 +375,120 @@
       letter-spacing: 0.6px;
     }
 
+    /* Menu Ramadhan 30 Hari Carousel */
+    .ramadhan-carousel-wrap {
+      margin-bottom: 14px;
+    }
+    .rm-carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .rm-carousel-btn {
+      background: linear-gradient(135deg, #14532d 0%, #064e0b 100%);
+      border: 1.5px solid var(--accent-gold);
+      color: var(--accent-gold);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rm-carousel-btn:active { transform: scale(0.92); }
+    .rm-carousel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      text-align: center;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      flex: 1;
+    }
+    .rm-carousel-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rm-carousel-track::-webkit-scrollbar {
+      height: 5px;
+    }
+    .rm-carousel-track::-webkit-scrollbar-thumb {
+      background: var(--accent-green);
+      border-radius: 999px;
+    }
+    .rm-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      background: linear-gradient(135deg, #0b5a19 0%, #063b0f 55%, #032208 100%);
+      border: 2px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 13px 14px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+    }
+    .rm-slide-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.55);
+    }
+    .rm-dates {
+      text-align: left;
+      line-height: 1.35;
+    }
+    .rm-kultum-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .rm-date-masehi {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .rm-date-hijri {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #86efac;
+    }
+    .rm-kultum-box {
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+    .rm-kultum-box strong {
+      color: #bbf7d0;
+    }
+    .rm-kultum-type {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #052e16;
+      background: #86efac;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+
         /* Info Kas Ringkas */
     .finance-mini {
       background: rgba(0, 0, 0, 0.45);
@@ -561,15 +675,15 @@
       color: #bbf7d0;
     }
 
-    /* Laporan Keuangan Kartu */
+    /* Laporan Keuangan Kartu - Hijau Gradasi */
     .fin-card-list {
       display: flex;
       flex-direction: column;
       gap: 9px;
-      background: #fefce8;
+      background: linear-gradient(180deg, #0b5a19 0%, #063b0f 55%, #022207 100%);
       padding: 10px;
       border-radius: 16px;
-      border: 2px solid #ca8a04;
+      border: 2px solid var(--accent-gold);
     }
     .fin-row {
       display: flex;
@@ -577,18 +691,18 @@
       justify-content: space-between;
       padding: 10px 12px;
       border-radius: 12px;
-      background: #fffdf5;
-      border: 1.5px solid #e5d8a8;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+      background: linear-gradient(135deg, #0e631e 0%, #064212 100%);
+      border: 1.5px solid rgba(74, 222, 128, 0.45);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.28);
       gap: 10px;
     }
     .fin-row.income {
-      background: #e6f4e6;
-      border-color: #b7d7b8;
+      background: linear-gradient(135deg, #15803d 0%, #064e0b 100%);
+      border-color: #4ade80;
     }
     .fin-row.highlight {
-      background: #fdf2c4;
-      border-color: #e6c656;
+      background: linear-gradient(135deg, #14532d 0%, #052e16 100%);
+      border-color: var(--accent-gold);
     }
     .fin-row-left {
       display: flex;
@@ -612,7 +726,7 @@
     .fin-label {
       font-size: 0.92rem;
       font-weight: 800;
-      color: #022c3a;
+      color: #f0fdf4;
       line-height: 1.15;
     }
     .fin-divider {
@@ -631,12 +745,12 @@
     .fin-amount .rp {
       font-size: 0.72rem;
       font-weight: 800;
-      color: #9c7c21;
+      color: #facc15;
     }
     .fin-amount .num {
       font-size: 1.05rem;
       font-weight: 900;
-      color: #000000;
+      color: #ffffff;
       font-variant-numeric: tabular-nums;
     }
 
@@ -1145,11 +1259,25 @@
   </div>
 
   <!-- Info Jadwal Kajian Sepekan -->
-  <div class="section-title">
-    <span>Jadwal Kajian Sepekan</span>
+  <div id="ui-kajian-sepekan-section">
+    <div class="section-title">
+      <span>Jadwal Kajian Sepekan</span>
+    </div>
+    <div class="kajian-list" id="ui-kajian-home-list">
+      <!-- Diisi otomatis oleh JS -->
+    </div>
   </div>
-  <div class="kajian-list" id="ui-kajian-home-list">
-    <!-- Diisi otomatis oleh JS -->
+
+  <!-- Menu Info Ramadhan 1448 H -->
+  <div class="ramadhan-carousel-wrap">
+    <div class="rm-carousel-controls">
+      <button type="button" class="rm-carousel-btn" onclick="scrollRamadhanCarousel(-1)" aria-label="Sebelumnya">‹</button>
+      <div class="rm-carousel-title font-bakbak">INFO RAMADHAN 1448 H</div>
+      <button type="button" class="rm-carousel-btn" onclick="scrollRamadhanCarousel(1)" aria-label="Berikutnya">›</button>
+    </div>
+    <div class="rm-carousel-track" id="ui-ramadhan-carousel">
+      <!-- Diisi otomatis oleh JS -->
+    </div>
   </div>
 
   <!-- Info Program & Kegiatan (dipindah setelah Jadwal Kajian Sepekan, hijau gradasi, tanpa icon) -->
@@ -1176,7 +1304,7 @@
       <div class="menu-icon">📖</div>
       <div class="menu-text">
         <h3>Jadwal Kajian</h3>
-        <p>Informasi Kajian</p>
+        <p>Tambah & lihat kajian</p>
       </div>
     </div>
     <div class="menu-card" onclick="openInfoModal('khatib')">
@@ -1325,7 +1453,7 @@
 
       <div class="section-title" style="margin-top:8px;"><span>Koreksi Waktu Shalat (Menit)</span></div>
       <div class="form-row-3">
-        <div class="form-group"><label>Subuh</label><input type="number" id="ed-corr-subuh" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Shubuh</label><input type="number" id="ed-corr-subuh" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
         <div class="form-group"><label>Terbit</label><input type="number" id="ed-corr-terbit" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
         <div class="form-group"><label>Dzuhur</label><input type="number" id="ed-corr-dzuhur" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
         <div class="form-group"><label>Ashar</label><input type="number" id="ed-corr-ashar" step="1" min="-30" max="30" oninput="autoSaveFromEditor()" /></div>
@@ -1335,7 +1463,7 @@
 
       <div class="section-title" style="margin-top:8px;"><span>Jadwal Shalat Kemenag (Format JJ:MM)</span></div>
       <div class="form-row-3">
-        <div class="form-group"><label>Subuh</label><input type="time" id="ed-subuh" oninput="autoSaveFromEditor()" /></div>
+        <div class="form-group"><label>Shubuh</label><input type="time" id="ed-subuh" oninput="autoSaveFromEditor()" /></div>
         <div class="form-group"><label>Terbit</label><input type="time" id="ed-terbit" oninput="autoSaveFromEditor()" /></div>
         <div class="form-group"><label>Dzuhur</label><input type="time" id="ed-dzuhur" oninput="autoSaveFromEditor()" /></div>
         <div class="form-group"><label>Ashar</label><input type="time" id="ed-ashar" oninput="autoSaveFromEditor()" /></div>
@@ -1489,7 +1617,7 @@
       tema: "Sedekah"
     },
     programRutin: [
-      { title: "Belajar Al Qur'an:", desc: "Pemula Senin–Jum'at ba'da Subuh; Lanjutan Senin dan Rabu ba'da Isya." },
+      { title: "Belajar Al Qur'an:", desc: "Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya." },
       { title: "Kajian Rutin Ummahat:", desc: "Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”." },
       { title: "Tahsinul Qur'an Ummahat:", desc: "Senin, Kamis dan Sabtu, 10.00–12.00 WITA bersama Ustadzah Ningsih." },
       { title: "TPQ Masjid Al Furqon:", desc: "Senin–Jum'at ba'da Ashar dan ba'da Maghrib." },
@@ -1772,6 +1900,93 @@
     `).join("");
   }
 
+
+  function buildDefaultRamadhanSchedule(offsetDays = 0) {
+    const start = hijriToGregorianDate(1448, 9, 1);
+    start.setDate(start.getDate() - (Number(offsetDays) || 0));
+    const list = [];
+    for (let day = 1; day <= 30; day++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + (day - 1));
+      const hari = d.toLocaleDateString("id-ID", { weekday: "long" });
+      const masehi = d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      const hijri = `${day} Ramadhan 1448 H`;
+      list.push({
+        ke: day,
+        hari,
+        masehi,
+        hijri,
+        shubuh: { penceramah: "-", tema: "-" },
+        tarawih: { penceramah: "-", tema: "-" }
+      });
+    }
+    return list;
+  }
+
+  let currentRmIndex = 0;
+
+  function renderRamadhanCarousel() {
+    const track = document.getElementById("ui-ramadhan-carousel");
+    const indicator = document.getElementById("rm-carousel-indicator");
+    if (!track) return;
+
+    const list = Array.isArray(appData.ramadhan30) && appData.ramadhan30.length === 30
+      ? appData.ramadhan30
+      : buildDefaultRamadhanSchedule(appData.hijriOffset);
+
+    track.innerHTML = list.map((item, idx) => {
+      const shubuhP = (item.shubuh && item.shubuh.penceramah) || item.penceramah || "-";
+      const shubuhT = (item.shubuh && item.shubuh.tema) || item.tema || "-";
+      const tarawihP = (item.tarawih && item.tarawih.penceramah) || "-";
+      const tarawihT = (item.tarawih && item.tarawih.tema) || "-";
+      return `
+      <div class="rm-slide" data-rm-idx="${idx}">
+        <div class="rm-slide-head">
+          <div class="rm-dates">
+            <div class="rm-date-masehi">${escapeHtml(item.hari)}, ${escapeHtml(item.masehi)}</div>
+            <div class="rm-date-hijri">${escapeHtml(item.hijri)}</div>
+          </div>
+        </div>
+        <div class="rm-kultum-stack">
+          <div class="rm-kultum-box">
+            <span class="rm-kultum-type">KULTUM SHUBUH</span><br/>
+            <strong>Penceramah:</strong> ${escapeHtml(shubuhP)}<br/>
+            <strong>Tema:</strong> ${escapeHtml(shubuhT)}
+          </div>
+          <div class="rm-kultum-box">
+            <span class="rm-kultum-type">KULTUM TARAWIH</span><br/>
+            <strong>Penceramah:</strong> ${escapeHtml(tarawihP)}<br/>
+            <strong>Tema:</strong> ${escapeHtml(tarawihT)}
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    if (indicator) {
+      indicator.textContent = `Hari ke-${currentRmIndex + 1} / ${list.length}`;
+    }
+
+    if (!track.dataset.listenerBound) {
+      track.dataset.listenerBound = "1";
+      track.addEventListener("scroll", () => {
+        const w = track.clientWidth || 1;
+        const idx = Math.round(track.scrollLeft / (w + 10));
+        currentRmIndex = Math.max(0, Math.min(29, idx));
+        const ind = document.getElementById("rm-carousel-indicator");
+        if (ind) ind.textContent = `Hari ke-${currentRmIndex + 1} / 30`;
+      });
+    }
+  }
+
+  function scrollRamadhanCarousel(dir) {
+    const track = document.getElementById("ui-ramadhan-carousel");
+    if (!track) return;
+    currentRmIndex = Math.max(0, Math.min(29, currentRmIndex + dir));
+    const slideW = track.clientWidth + 10;
+    track.scrollTo({ left: currentRmIndex * slideW, behavior: "smooth" });
+    const ind = document.getElementById("rm-carousel-indicator");
+    if (ind) ind.textContent = `Hari ke-${currentRmIndex + 1} / 30`;
+  }
+
   function renderUI() {
     document.getElementById("ui-mosque-name").textContent = appData.mosqueName;
     document.getElementById("ui-city").textContent = appData.city;
@@ -1784,6 +1999,7 @@
 
     renderProgramHome();
     renderKajianHome();
+    renderRamadhanCarousel();
     updateSoundUI();
     updateClockAndPrayers();
   }
@@ -1805,6 +2021,13 @@
   function parseTimeToMinutes(hhmm) {
     const [h, m] = (hhmm || "00:00").split(":").map(Number);
     return h * 60 + m;
+  }
+
+  function getDisplayPrayerName(name, dateObj) {
+    const d = dateObj || new Date();
+    if (name === "Subuh") return "Shubuh";
+    if (name === "Dzuhur" && d.getDay() === 5) return "Shalat Jum'at";
+    return name;
   }
 
   function updateClockAndPrayers() {
@@ -1831,7 +2054,7 @@
           const notifKey = `${now.toISOString().slice(0, 10)}_${name}_${currentHHMM}`;
           if (lastNotifiedKey !== notifKey) {
             lastNotifiedKey = notifKey;
-            showPrayerToast(`Waktu Shalat ${name}`, `${appData.mosqueName} • ${currentHHMM} WITA`);
+            showPrayerToast(`Waktu Shalat ${getDisplayPrayerName(name, now)}`, `${appData.mosqueName} • ${currentHHMM} WITA`);
             if (soundEnabled) playBeepPattern();
           }
         }
@@ -1862,7 +2085,7 @@
 
     updateRamadhanCountdown(now);
 
-    document.getElementById("next-prayer-name").textContent = nextName;
+    document.getElementById("next-prayer-name").textContent = getDisplayPrayerName(nextName, now);
     document.getElementById("next-prayer-countdown").textContent = `${hh}:${mm}:${ss}`;
 
     const grid = document.getElementById("prayer-grid");
@@ -1870,9 +2093,8 @@
       const isActive = name === nextName;
       return `
         <div class="prayer-card ${isActive ? 'active' : ''}">
-          <div class="p-name">${name}</div>
+          <div class="p-name">${getDisplayPrayerName(name, now)}</div>
           <div class="p-time font-bakbak">${getCorrectedPrayerTime(name)}</div>
-          <div class="p-iqamah">${appData.iqamah[name] || ''}</div>
         </div>
       `;
     }).join("");
@@ -1908,7 +2130,12 @@
     if (!card || !content) return;
 
     const offset = Number(appData.hijriOffset) || 0;
-    if (isRamadhanMonth(now, offset)) {
+    const inRamadhan = isRamadhanMonth(now, offset);
+    const kajianSection = document.getElementById("ui-kajian-sepekan-section");
+    if (kajianSection) {
+      kajianSection.style.display = inRamadhan ? "none" : "";
+    }
+    if (inRamadhan) {
       if (targetLabel) targetLabel.textContent = "Bulan Suci 1448 H";
       content.innerHTML = `<div class="ramadhan-welcome font-bakbak">Marhaban ya Ramadhan</div>`;
       return;
@@ -2009,12 +2236,12 @@
         title: "🕒 Jadwal Shalat Kemenag",
         body: `
           <div class="detail-box">
-            <strong>• Subuh:</strong> ${getCorrectedPrayerTime("Subuh")} WITA (Iqamah ${appData.iqamah.Subuh})\n
-            <strong>• Terbit:</strong> ${getCorrectedPrayerTime("Terbit")} WITA (${appData.iqamah.Terbit})\n
-            <strong>• Dzuhur:</strong> ${getCorrectedPrayerTime("Dzuhur")} WITA (Iqamah ${appData.iqamah.Dzuhur})\n
-            <strong>• Ashar:</strong> ${getCorrectedPrayerTime("Ashar")} WITA (Iqamah ${appData.iqamah.Ashar})\n
-            <strong>• Maghrib:</strong> ${getCorrectedPrayerTime("Maghrib")} WITA (Iqamah ${appData.iqamah.Maghrib})\n
-            <strong>• Isya:</strong> ${getCorrectedPrayerTime("Isya")} WITA (Iqamah ${appData.iqamah.Isya})
+            <strong>• Shubuh:</strong> ${getCorrectedPrayerTime("Subuh")} WITA\n
+            <strong>• Terbit:</strong> ${getCorrectedPrayerTime("Terbit")} WITA\n
+            <strong>• ${getDisplayPrayerName("Dzuhur", new Date())}:</strong> ${getCorrectedPrayerTime("Dzuhur")} WITA\n
+            <strong>• Ashar:</strong> ${getCorrectedPrayerTime("Ashar")} WITA\n
+            <strong>• Maghrib:</strong> ${getCorrectedPrayerTime("Maghrib")} WITA\n
+            <strong>• Isya:</strong> ${getCorrectedPrayerTime("Isya")} WITA
           </div>
           <p style="margin-top:8px;font-size:0.75rem;color:#bbf7d0;">
             Sumber rujukan: Metode baku Kementerian Agama - ${appData.city}.
@@ -2024,7 +2251,7 @@
         title: "📖 Jadwal Kajian Sepekan",
         body: `
           <p style="font-size:0.76rem;color:#bbf7d0;margin-bottom:8px;">
-            Kajian rutin sepekan.
+            Kajian rutin dimulai dari Hari Jum'at Ba'da Maghrib. Pengurus dapat menambah atau mengubah jadwal melalui Menu Edit.
           </p>
           <div class="kajian-list">${kajianModalHtml || '<div class="detail-box">Belum ada jadwal kajian.</div>'}</div>
 `
