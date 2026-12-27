@@ -609,6 +609,80 @@
       font-weight: 700;
     }
 
+    
+    /* Kolom Mutiara Hikmah (Hadist / Ayat Al-Qur'an Harian) */
+    .mutiara-card {
+      background: linear-gradient(135deg, #0b4d16 0%, #06330e 55%, #031f07 100%);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+    }
+    .mutiara-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mutiara-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #052e16;
+      background: var(--accent-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .mutiara-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mutiara-nav-btn {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mutiara-text {
+      font-size: 0.82rem;
+      color: #f8fafc;
+      line-height: 1.55;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .mutiara-source {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #86efac;
+      text-align: right;
+    }
+    body[data-theme="black-gold"] .mutiara-card {
+      background: linear-gradient(135deg, #1b170e 0%, #0f0d08 55%, #070604 100%);
+      border-color: rgba(250, 204, 21, 0.65);
+    }
+    body[data-theme="black-gold"] .mutiara-source {
+      color: #fde047;
+    }
+    body[data-theme="blue-gold"] .mutiara-card {
+      background: linear-gradient(135deg, #103b7a 0%, #0a244f 55%, #05132b 100%);
+      border-color: rgba(250, 204, 21, 0.68);
+    }
+    body[data-theme="blue-gold"] .mutiara-source {
+      color: #93c5fd;
+    }
+
     /* Info Khatib Jum'at */
     .khatib-card {
       background: linear-gradient(135deg, rgba(20, 83, 45, 0.75) 0%, rgba(0, 0, 0, 0.55) 100%);
@@ -1649,8 +1723,21 @@
     <div class="f-btn">Lihat Laporan →</div>
   </div>
 
-  <!-- Info Khatib Jum'at (tepat di bawah Laporan Keuangan) -->
-  <div class="khatib-card" onclick="openInfoModal('khatib')">
+  <!-- Mutiara Hikmah (Hadist / Ayat Al-Qur'an Harian) -->
+  <section class="mutiara-card" id="ui-mutiara-card">
+    <div class="mutiara-head">
+      <div class="mutiara-badge" id="ui-mutiara-type">✨ Mutiara Hikmah</div>
+      <div class="mutiara-nav" id="ui-mutiara-nav">
+        <button type="button" class="mutiara-nav-btn" onclick="changeMutiara(-1)" aria-label="Sebelumnya">‹</button>
+        <button type="button" class="mutiara-nav-btn" onclick="changeMutiara(1)" aria-label="Berikutnya">›</button>
+      </div>
+    </div>
+    <div class="mutiara-text" id="ui-mutiara-text"></div>
+    <div class="mutiara-source" id="ui-mutiara-source"></div>
+  </section>
+
+  <!-- Info Khatib Jum'at (hanya tampil hari Kamis & Jum'at) -->
+  <div class="khatib-card" id="ui-khatib-card" onclick="openInfoModal('khatib')">
     <div class="kh-badge">🕌 Info Khatib Jum'at</div>
     <div class="kh-row"><strong>Tanggal:</strong> <span id="ui-kh-tanggal">25 Desember 2026</span></div>
     <div class="kh-row"><strong>Khatib:</strong> <span id="ui-kh-nama">Ustadz Arifin</span></div>
@@ -1877,6 +1964,12 @@
         <div class="form-group"><label>Tema</label><input type="text" id="ed-kh-tema" placeholder="Sedekah" oninput="autoSaveFromEditor()" /></div>
       </div>
 
+      <div class="section-title" style="margin-top:8px;">
+        <span>Mutiara Hikmah (Hadist / Ayat Al-Qur'an)</span>
+        <button type="button" class="pill-btn active" onclick="addMutiaraRowEditor()">+ Tambah</button>
+      </div>
+      <div id="ed-mutiara-list"></div>
+
       <div class="section-title" style="margin-top:8px;" id="ed-program-section">
         <span>Info Program & Kegiatan</span>
         <button type="button" class="pill-btn active" onclick="addProgramRowEditor()">+ Tambah Program</button>
@@ -1979,7 +2072,7 @@
 
   /*__DEFAULT_DATA_START__*/
   const defaultData = {
-  "dataVersion": "2026-12-26-v2",
+  "dataVersion": "2026-12-27-v1",
   "mosqueName": "Masjid Al-Furqon",
   "city": "Kota Denpasar (WITA)",
   "theme": "blue-gold",
@@ -2121,7 +2214,19 @@
     "instagram": "https://www.instagram.com/alfurqongatsubarat/",
     "youtube": "https://www.youtube.com/@alfurqongatsubarat",
     "facebook": "https://www.facebook.com/alfurqongatsubarat"
-  }
+  },
+  "mutiaraHikmah": [
+    {
+      "jenis": "Ayat Al-Qur'an",
+      "isi": "Maka sesungguhnya bersama kesulitan ada kemudahan.",
+      "sumber": "QS. Al-Insyirah: 5"
+    },
+    {
+      "jenis": "Hadist",
+      "isi": "Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya.",
+      "sumber": "HR. Ahmad"
+    }
+  ]
 };
 
   /*__DEFAULT_DATA_END__*/
@@ -2185,6 +2290,7 @@
           programRutin: ensureKajianMualaf(sourceData.programRutin),
           kajianSepekan: Array.isArray(sourceData.kajianSepekan) ? sourceData.kajianSepekan : defaultData.kajianSepekan,
           pengurusWa: Array.isArray(sourceData.pengurusWa) ? sourceData.pengurusWa : defaultData.pengurusWa,
+          mutiaraHikmah: Array.isArray(sourceData.mutiaraHikmah) ? sourceData.mutiaraHikmah : defaultData.mutiaraHikmah,
           qrisImg: LOCKED_QRIS_IMG
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
@@ -2198,6 +2304,8 @@
   let tempProgramEditor = [];
   let tempKajianEditor = [];
   let tempPengurusWaEditor = [];
+  let tempMutiaraEditor = [];
+  let currentMutiaraIdx = 0;
   let tempQrisData = "";
   let pendingScrollToProgram = false;
   let soundEnabled = localStorage.getItem(SOUND_KEY) !== "false";
@@ -2301,6 +2409,90 @@
   function isExcludedDay(hariStr) {
     const h = String(hariStr || "").toLowerCase();
     return h.includes("senin") || h.includes("kamis");
+  }
+
+  
+  function updateKhatibVisibility(nowDate) {
+    const card = document.getElementById("ui-khatib-card");
+    if (!card) return;
+    const d = nowDate || new Date();
+    const day = d.getDay(); // 4 = Kamis, 5 = Jum'at
+    card.style.display = (day === 4 || day === 5) ? "" : "none";
+  }
+
+  function renderMutiaraHome() {
+    const card = document.getElementById("ui-mutiara-card");
+    const textEl = document.getElementById("ui-mutiara-text");
+    const srcEl = document.getElementById("ui-mutiara-source");
+    const typeEl = document.getElementById("ui-mutiara-type");
+    const navEl = document.getElementById("ui-mutiara-nav");
+    if (!card || !textEl || !srcEl) return;
+
+    const list = Array.isArray(appData.mutiaraHikmah) ? appData.mutiaraHikmah : [];
+    if (!list.length) {
+      card.style.display = "none";
+      return;
+    }
+    card.style.display = "";
+    if (currentMutiaraIdx >= list.length) currentMutiaraIdx = 0;
+    if (currentMutiaraIdx < 0) currentMutiaraIdx = list.length - 1;
+
+    const item = list[currentMutiaraIdx];
+    const label = (item.jenis && item.jenis.trim()) ? item.jenis.trim() : "Mutiara Hikmah";
+    if (typeEl) typeEl.textContent = `✨ Mutiara Hikmah • ${label}`;
+    textEl.textContent = `“${item.isi || ""}”`;
+    srcEl.textContent = item.sumber ? `— ${item.sumber}` : "";
+    if (navEl) navEl.style.display = list.length > 1 ? "flex" : "none";
+  }
+
+  function changeMutiara(dir) {
+    const list = Array.isArray(appData.mutiaraHikmah) ? appData.mutiaraHikmah : [];
+    if (!list.length) return;
+    currentMutiaraIdx = (currentMutiaraIdx + dir + list.length) % list.length;
+    renderMutiaraHome();
+  }
+
+  function renderMutiaraEditor() {
+    const wrap = document.getElementById("ed-mutiara-list");
+    if (!wrap) return;
+    if (!tempMutiaraEditor.length) {
+      wrap.innerHTML = `<div style="font-size:0.76rem;color:#cbd5e1;margin-bottom:8px;">Belum ada Mutiara Hikmah. Klik "+ Tambah".</div>`;
+      return;
+    }
+    wrap.innerHTML = tempMutiaraEditor.map((item, idx) => `
+      <div class="ed-kajian-card">
+        <div class="ed-kajian-head">
+          <span>Mutiara #${idx + 1}</span>
+          <button type="button" class="btn-del" onclick="removeMutiaraRowEditor(${idx})">Hapus</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Jenis</label>
+            <input type="text" value="${escapeHtml(item.jenis || '')}" oninput="tempMutiaraEditor[${idx}].jenis = this.value; autoSaveFromEditor();" placeholder="Hadist / Ayat Al-Qur'an" />
+          </div>
+          <div class="form-group">
+            <label>Sumber</label>
+            <input type="text" value="${escapeHtml(item.sumber || '')}" oninput="tempMutiaraEditor[${idx}].sumber = this.value; autoSaveFromEditor();" placeholder="HR. Bukhari / QS. Al-Baqarah: 153" />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Isi Hadist / Ayat Al-Qur'an</label>
+          <textarea rows="2" oninput="tempMutiaraEditor[${idx}].isi = this.value; autoSaveFromEditor();" placeholder="Tulis kutipan hadist atau terjemahan ayat...">${escapeHtml(item.isi || '')}</textarea>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function addMutiaraRowEditor() {
+    tempMutiaraEditor.push({ jenis: "Hadist", isi: "", sumber: "" });
+    renderMutiaraEditor();
+    autoSaveFromEditor();
+  }
+
+  function removeMutiaraRowEditor(idx) {
+    tempMutiaraEditor.splice(idx, 1);
+    renderMutiaraEditor();
+    autoSaveFromEditor();
   }
 
   function renderProgramHome() {
@@ -2599,6 +2791,8 @@
     document.getElementById("ui-kh-nama").textContent = appData.khatibJumat.khatib || "-";
     document.getElementById("ui-kh-tema").textContent = appData.khatibJumat.tema || "-";
 
+    renderMutiaraHome();
+    updateKhatibVisibility(new Date());
     renderProgramHome();
     renderKajianHome();
     renderRamadhanCarousel();
@@ -2685,6 +2879,7 @@
     const mm = String(Math.floor((nextDiff % 3600) / 60)).padStart(2, "0");
     const ss = String(nextDiff % 60).padStart(2, "0");
 
+    updateKhatibVisibility(now);
     updateRamadhanCountdown(now);
     updateAyyamulBidh(now);
     if (now.getSeconds() === 0) {
@@ -3266,6 +3461,9 @@
     tempKajianEditor = JSON.parse(JSON.stringify(appData.kajianSepekan || []));
     renderKajianEditor();
 
+    tempMutiaraEditor = JSON.parse(JSON.stringify(appData.mutiaraHikmah || []));
+    renderMutiaraEditor();
+
     tempPengurusWaEditor = JSON.parse(JSON.stringify(appData.pengurusWa || []));
     renderPengurusWaEditor();
 
@@ -3332,6 +3530,7 @@
           .filter(item => item.hari.trim() || item.pemateri.trim() || item.tema.trim())
           .map(item => ({ item, start: parseKajianDateTime(item) }))
       ).map(e => e.item),
+      mutiaraHikmah: tempMutiaraEditor.filter(item => (item.isi || "").trim() || (item.sumber || "").trim()),
       pengurusWa: tempPengurusWaEditor.filter(item => item.bidang.trim() || item.nama.trim() || item.nomor.trim()),
       saldoAwal: Number(document.getElementById("ed-saldo-awal").value) || 0,
       pemasukan: Number(document.getElementById("ed-pemasukan").value) || 0,
