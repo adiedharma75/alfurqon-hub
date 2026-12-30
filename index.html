@@ -2438,6 +2438,173 @@
       overflow: hidden;
     }
 
+
+    /* Halaman Al-Qur'an Digital (114 Surah dari quran-json-master) */
+    .quran-page-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 128;
+      background: var(--bg-outer);
+      justify-content: center;
+      overflow-y: auto;
+    }
+    .quran-page-overlay.active {
+      display: flex;
+    }
+    .quran-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.22) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg-green-top) 0%, var(--bg-green-mid) 45%, var(--bg-green-bot) 100%);
+      padding: 14px 14px 44px;
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.65);
+    }
+    body[data-theme="black-gold"] .quran-shell {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.16) 0%, transparent 60%),
+        linear-gradient(180deg, #16130b 0%, #0b0906 45%, #040404 100%);
+    }
+    body[data-theme="blue-gold"] .quran-shell {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.24) 0%, transparent 60%),
+        linear-gradient(180deg, #0d3269 0%, #081e42 45%, #041024 100%);
+    }
+    .quran-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.48);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(6px);
+    }
+    .quran-search-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .quran-surah-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .quran-surah-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1.5px solid rgba(74, 222, 128, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+    .quran-surah-item:active { transform: scale(0.98); }
+    .quran-surah-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      color: #052e16;
+      font-weight: 900;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quran-surah-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .quran-surah-latin {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .quran-surah-sub {
+      font-size: 0.68rem;
+      color: #bbf7d0;
+    }
+    .quran-surah-arab {
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+      direction: rtl;
+    }
+    .quran-ayah-card {
+      background: rgba(0, 0, 0, 0.44);
+      border: 1.5px solid rgba(250, 204, 21, 0.38);
+      border-radius: 14px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+    }
+    .quran-ayah-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .quran-ayah-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #052e16;
+      background: var(--accent-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .quran-ayah-arab {
+      font-size: 1.48rem;
+      line-height: 2.15;
+      text-align: right;
+      direction: rtl;
+      color: #ffffff;
+      margin: 6px 0 10px;
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+    }
+    .quran-ayah-trans {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      background: rgba(0, 0, 0, 0.28);
+      border-left: 3px solid var(--accent-gold);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .quran-bismillah {
+      text-align: center;
+      font-size: 1.55rem;
+      color: var(--accent-gold);
+      margin: 6px 0 12px;
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', serif;
+    }
+    .quran-info-note {
+      font-size: 0.72rem;
+      color: #fde68a;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
   </style>
 </head>
 <body data-theme="blue-gold">
@@ -2456,11 +2623,11 @@
   <header class="app-header">
     <div class="header-left">
       <h1 id="ui-mosque-name">Masjid Al-Furqon</h1>
-      <div class="date-text" id="live-date">Rabu, 30 Desember 2026</div>
-      <div class="hijri-text" id="live-hijri">21 Rajab 1448 H</div>
+      <div class="date-text" id="live-date">Selasa, 29 Desember 2026</div>
+      <div class="hijri-text" id="live-hijri">20 Rajab 1448 H</div>
     </div>
     <div class="header-right" style="margin-left:auto;">
-      <div class="clock-pill font-bakbak" id="live-clock">10:38:21</div>
+      <div class="clock-pill font-bakbak" id="live-clock">07:10:43</div>
     </div>
   </header>
 
@@ -2473,7 +2640,7 @@
         <div class="np-label">Menuju Waktu Shalat</div>
         <div class="np-name" id="next-prayer-name">Dzuhur</div>
       </div>
-      <div class="np-countdown font-bakbak" id="next-prayer-countdown">01:43:39</div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">05:11:17</div>
     </div>
   </section>
 
@@ -2481,7 +2648,7 @@
   <div class="sound-bar" style="gap:8px; align-items:center;">
     <button type="button" class="pill-btn active" style="padding:7px 12px; font-size:0.75rem; flex-shrink:0;" onclick="refreshAppPage()">🔄 Update</button>
     <div class="update-marquee-wrap" aria-live="polite">
-      <span class="update-marquee-track" id="ui-running-text" style="animation-duration: 11s;">tekan update untuk mendapatkan informasi terbaru</span>
+      <span class="update-marquee-track" id="ui-running-text">tekan update untuk mendapatkan informasi terbaru</span>
     </div>
   </div>
 
@@ -2534,18 +2701,18 @@
 
   <!-- Tombol Dzikir Pagi & Petang (Realtime Highlight) -->
   <div class="dzikir-quick-bar" id="dzikir-quick-bar">
-    <button type="button" class="dzikir-quick-btn active-time" id="btnQuickDzikirPagi" onclick="openDzikirPage('pagi')">
-      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"></circle><circle cx="50" cy="50" r="14" fill="#f7dc4f"></circle><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"></line><line x1="50" y1="69" x2="50" y2="78"></line><line x1="22" y1="50" x2="31" y2="50"></line><line x1="69" y1="50" x2="78" y2="50"></line><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"></line><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"></line><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"></line><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"></line><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"></line><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"></line><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"></line><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"></line><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"></line><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"></line><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"></line><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"></line></g></svg>
+    <button type="button" class="dzikir-quick-btn" id="btnQuickDzikirPagi" onclick="openDzikirPage('pagi')">
+      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="#f7dc4f"/><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"/><line x1="50" y1="69" x2="50" y2="78"/><line x1="22" y1="50" x2="31" y2="50"/><line x1="69" y1="50" x2="78" y2="50"/><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"/><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"/><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"/><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"/><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"/><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"/><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"/><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"/><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"/><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"/><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"/><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"/></g></svg>
       <div class="dq-text">
         <div class="dq-title">Dzikir Pagi</div>
-        <div class="dq-sub" id="dq-sub-pagi">● Waktu Dzikir Pagi</div>
+        <div class="dq-sub" id="dq-sub-pagi">Shubuh – Ashar</div>
       </div>
     </button>
     <button type="button" class="dzikir-quick-btn" id="btnQuickDzikirPetang" onclick="openDzikirPage('petang')">
-      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"></circle><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"></path><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"></path><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"></path><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"></path></svg>
+      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"/><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"/><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"/><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"/><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"/></svg>
       <div class="dq-text">
         <div class="dq-title">Dzikir Petang</div>
-        <div class="dq-sub" id="dq-sub-petang">Waktu Dzikir Petang</div>
+        <div class="dq-sub" id="dq-sub-petang">Dzikir Petang</div>
       </div>
     </button>
   </div>
@@ -2559,15 +2726,15 @@
     <div id="ramadhan-countdown-content">
       <div class="ramadhan-grid">
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-days">38</div>
+          <div class="ramadhan-num font-bakbak" id="rm-days">39</div>
           <div class="ramadhan-unit">Hari</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-hours">13</div>
+          <div class="ramadhan-num font-bakbak" id="rm-hours">16</div>
           <div class="ramadhan-unit">Jam</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-minutes">21</div>
+          <div class="ramadhan-num font-bakbak" id="rm-minutes">49</div>
           <div class="ramadhan-unit">Menit</div>
         </div>
       </div>
@@ -2653,15 +2820,45 @@
       <div class="kajian-item upcoming-highlight">
         <div class="kajian-item-head">
           <div>
+            <span class="kajian-hari">Hari Selasa</span>
+            <span class="kajian-tanggal"> • 29 Desember 2026</span>
+            <span class="kajian-badge-next">Akan Datang</span>
+          </div>
+          <span class="kajian-waktu">Ba'da Maghrib</span>
+        </div>
+        <div class="kajian-meta">
+          <strong>Pemateri:</strong> Ustadz Heri Hariadi,LC<br>
+          <strong>Tema:</strong> Fiqih Sunnah karya Sayyid Sabiq
+        </div>
+      </div>
+    
+      <div class="kajian-item ">
+        <div class="kajian-item-head">
+          <div>
             <span class="kajian-hari">Hari Rabu</span>
             <span class="kajian-tanggal"> • 30 Desember 2026</span>
-            <span class="kajian-badge-next">Akan Datang</span>
+            
           </div>
           <span class="kajian-waktu">Ba'da Maghrib</span>
         </div>
         <div class="kajian-meta">
           <strong>Pemateri:</strong> Ustadz Husni Abadi, SH<br>
           <strong>Tema:</strong> Hukum Waris dalam Islam
+        </div>
+      </div>
+    
+      <div class="kajian-item ">
+        <div class="kajian-item-head">
+          <div>
+            <span class="kajian-hari">Hari Rabu</span>
+            <span class="kajian-tanggal"> • 30 Desember 2026</span>
+            
+          </div>
+          <span class="kajian-waktu">Ba'da Shubuh</span>
+        </div>
+        <div class="kajian-meta">
+          <strong>Pemateri:</strong> Ustadz Bahriawan, MA<br>
+          <strong>Tema:</strong> Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi
         </div>
       </div>
     </div>
@@ -3285,23 +3482,22 @@
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Belajar Al Qur'an:</div>
-          <a class="prog-info-btn" href="https://wa.me/6285739125619?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20Belajar%20Al%20Qur'an%20(Ustadz%20Andri)." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/6285739125619?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20Belajar%20Al%20Qur%27an%20%28Ustadz%20Andri%29." target="_blank" rel="noopener">💬 Info</a>
         </div>
-        <div class="program-right">Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya. Info : Ustadz Andri Kurniawan.</div>
+        <div class="program-right">Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya.</div>
       </div>
     
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Kajian Rutin Ummahat:</div>
-          <a class="prog-info-btn" href="https://wa.me/6281338739570?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Rutin%20Ummahat%20(Bu%20Nurchasanah)." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/6281338739570?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Rutin%20Ummahat%20%28Bu%20Nurchasanah%29." target="_blank" rel="noopener">💬 Info</a>
         </div>
-        <div class="program-right">Kajian setiap pekan 2 dan pekan 4 setiap bulan. Info kajian : Ibu Nurchasanah.</div>
+        <div class="program-right">Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”.</div>
       </div>
     
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Tahsinul Qur'an Ummahat:</div>
-          
         </div>
         <div class="program-right">Senin, Kamis dan Sabtu, 10.00–12.00 WITA bersama Ustadzah Ningsih.</div>
       </div>
@@ -3309,17 +3505,17 @@
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">TPQ Masjid Al Furqon:</div>
-          <a class="prog-info-btn" href="https://wa.me/6285737725399?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20TPQ%20Al%20Furqon%20(Ustadz%20Wahyu)." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/6285737725399?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20TPQ%20Al%20Furqon%20%28Ustadz%20Wahyu%29." target="_blank" rel="noopener">💬 Info</a>
         </div>
-        <div class="program-right">Senin–Jum'at ba'da Ashar dan ba'da Maghrib. Info TPQ : Ustadz Wahyu.</div>
+        <div class="program-right">Senin–Jum'at ba'da Ashar dan ba'da Maghrib.</div>
       </div>
     
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Kajian Mualaf:</div>
-          <a class="prog-info-btn" href="https://wa.me/628155781100?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Mualaf%20MCIP%20Bali%20(Pak%20Haskoro)." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/628155781100?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Mualaf%20MCIP%20Bali%20%28Pak%20Haskoro%29." target="_blank" rel="noopener">💬 Info</a>
         </div>
-        <div class="program-right">Kajian setiap pekan 1 dan 3 setiap bulan. Info MCIP Bali : Bapak Haskoro.</div>
+        <div class="program-right">Tidak ada kajian pekan ini</div>
       </div>
     </div>
 
@@ -3347,6 +3543,13 @@
       <div class="menu-text">
         <h3>Sosial Media</h3>
         <p>IG, YouTube &amp; Facebook</p>
+      </div>
+    </div>
+    <div class="menu-card" onclick="openQuranPage()">
+      <div class="menu-icon">📖</div>
+      <div class="menu-text">
+        <h3>Al-Qur'an</h3>
+        <p>114 Surah &amp; Terjemahan</p>
       </div>
     </div>
     <div class="menu-card" onclick="openKifayahPage()">
@@ -3409,7 +3612,7 @@
     </div>
     <div class="modal-body">
       <p style="margin-bottom:10px; font-size:0.82rem; color:#cbd5e1;">
-        Masukkan password
+        Masukkan password pengurus untuk mengedit jadwal shalat, info program, jadwal kajian sepekan, info Khatib Jum'at, QRIS, dan laporan keuangan Al-Furqon Digital Hub.
       </p>
       <div class="form-group">
         <label for="adminPasswordInput">Password</label>
@@ -3429,7 +3632,7 @@
       <button class="btn-close" onclick="closeAllModals()">Tutup</button>
     </div>
     <div class="modal-body">
-      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (10.38.21)</div>
+      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (07.10.43)</div>
 
       <div class="form-row">
         <div class="form-group">
@@ -3562,7 +3765,7 @@
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[0].desc = this.value; autoSaveFromEditor();">Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya. Info : Ustadz Andri Kurniawan.</textarea>
+          <textarea rows="2" oninput="tempProgramEditor[0].desc = this.value; autoSaveFromEditor();">Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya.</textarea>
         </div>
       </div>
     
@@ -3577,7 +3780,7 @@
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[1].desc = this.value; autoSaveFromEditor();">Kajian setiap pekan 2 dan pekan 4 setiap bulan. Info kajian : Ibu Nurchasanah.</textarea>
+          <textarea rows="2" oninput="tempProgramEditor[1].desc = this.value; autoSaveFromEditor();">Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”.</textarea>
         </div>
       </div>
     
@@ -3607,7 +3810,7 @@
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[3].desc = this.value; autoSaveFromEditor();">Senin–Jum'at ba'da Ashar dan ba'da Maghrib. Info TPQ : Ustadz Wahyu.</textarea>
+          <textarea rows="2" oninput="tempProgramEditor[3].desc = this.value; autoSaveFromEditor();">Senin–Jum'at ba'da Ashar dan ba'da Maghrib.</textarea>
         </div>
       </div>
     
@@ -3622,7 +3825,7 @@
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Keterangan / Jadwal</label>
-          <textarea rows="2" oninput="tempProgramEditor[4].desc = this.value; autoSaveFromEditor();">Kajian setiap pekan 1 dan 3 setiap bulan. Info MCIP Bali : Bapak Haskoro.</textarea>
+          <textarea rows="2" oninput="tempProgramEditor[4].desc = this.value; autoSaveFromEditor();">Tidak ada kajian pekan ini</textarea>
         </div>
       </div>
     </div>
@@ -3867,16 +4070,16 @@
         <div class="form-row">
           <div class="form-group">
             <label>Waktu</label>
-            <input type="text" value="Ba'da Shubuh" oninput="tempKajianEditor[7].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
+            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[7].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
           </div>
           <div class="form-group">
             <label>Pemateri</label>
-            <input type="text" value="Ustadz Bahriawan, MA" oninput="tempKajianEditor[7].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
+            <input type="text" value="Ustadz Husni Abadi, SH" oninput="tempKajianEditor[7].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Tema</label>
-          <input type="text" value="Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi" oninput="tempKajianEditor[7].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
+          <input type="text" value="Hukum Waris dalam Islam" oninput="tempKajianEditor[7].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
         </div>
       </div>
     
@@ -3898,16 +4101,16 @@
         <div class="form-row">
           <div class="form-group">
             <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[8].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
+            <input type="text" value="Ba'da Shubuh" oninput="tempKajianEditor[8].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
           </div>
           <div class="form-group">
             <label>Pemateri</label>
-            <input type="text" value="Ustadz Husni Abadi, SH" oninput="tempKajianEditor[8].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
+            <input type="text" value="Ustadz Bahriawan, MA" oninput="tempKajianEditor[8].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Tema</label>
-          <input type="text" value="Hukum Waris dalam Islam" oninput="tempKajianEditor[8].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
+          <input type="text" value="Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi" oninput="tempKajianEditor[8].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
         </div>
       </div>
     </div>
@@ -3988,10 +4191,10 @@
       <div style="width:72px;"></div>
     </div>
     <div class="dzikir-tabs">
-      <button type="button" class="dzikir-tab-btn active" id="tabDzikirPagi" onclick="switchDzikirTab('pagi')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"></circle><circle cx="50" cy="50" r="14" fill="#f7dc4f"></circle><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"></line><line x1="50" y1="69" x2="50" y2="78"></line><line x1="22" y1="50" x2="31" y2="50"></line><line x1="69" y1="50" x2="78" y2="50"></line><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"></line><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"></line><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"></line><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"></line><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"></line><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"></line><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"></line><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"></line><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"></line><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"></line><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"></line><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"></line></g></svg><span>Dzikir Pagi</span></button>
-      <button type="button" class="dzikir-tab-btn" id="tabDzikirPetang" onclick="switchDzikirTab('petang')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"></circle><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"></path><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"></path><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"></path><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"></path></svg><span>Dzikir Petang</span></button>
+      <button type="button" class="dzikir-tab-btn active" id="tabDzikirPagi" onclick="switchDzikirTab('pagi')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="#f7dc4f"/><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"/><line x1="50" y1="69" x2="50" y2="78"/><line x1="22" y1="50" x2="31" y2="50"/><line x1="69" y1="50" x2="78" y2="50"/><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"/><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"/><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"/><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"/><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"/><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"/><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"/><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"/><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"/><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"/><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"/><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"/></g></svg><span>Dzikir Pagi</span></button>
+      <button type="button" class="dzikir-tab-btn" id="tabDzikirPetang" onclick="switchDzikirTab('petang')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"/><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"/><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"/><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"/><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"/></svg><span>Dzikir Petang</span></button>
     </div>
-    <div class="dzikir-ref-bar" id="dzikirRefBar">Dzikir Pagi" target="_blank" rel="noopener"&gt;rumaysho.com</div>
+    <div class="dzikir-ref-bar" id="dzikirRefBar">Dzikir Pagi" target="_blank" rel="noopener">rumaysho.com</a></div>
     <div id="dzikirListContainer"></div>
   </div>
 </div>
@@ -4264,7 +4467,7 @@
 
   /*__DEFAULT_DATA_START__*/
     const defaultData = {
-  "dataVersion": "ver-1798598301464",
+  "dataVersion": "ver-1798499443137",
   "mosqueName": "Masjid Al-Furqon",
   "city": "Kota Denpasar (WITA)",
   "theme": "blue-gold",
@@ -4310,11 +4513,11 @@
   "programRutin": [
     {
       "title": "Belajar Al Qur'an:",
-      "desc": "Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya. Info : Ustadz Andri Kurniawan."
+      "desc": "Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya."
     },
     {
       "title": "Kajian Rutin Ummahat:",
-      "desc": "Kajian setiap pekan 2 dan pekan 4 setiap bulan. Info kajian : Ibu Nurchasanah."
+      "desc": "Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”."
     },
     {
       "title": "Tahsinul Qur'an Ummahat:",
@@ -4322,11 +4525,11 @@
     },
     {
       "title": "TPQ Masjid Al Furqon:",
-      "desc": "Senin–Jum'at ba'da Ashar dan ba'da Maghrib. Info TPQ : Ustadz Wahyu."
+      "desc": "Senin–Jum'at ba'da Ashar dan ba'da Maghrib."
     },
     {
       "title": "Kajian Mualaf:",
-      "desc": "Kajian setiap pekan 1 dan 3 setiap bulan. Info MCIP Bali : Bapak Haskoro."
+      "desc": "Tidak ada kajian pekan ini"
     }
   ],
   "kajianSepekan": [
@@ -4382,16 +4585,16 @@
     {
       "hari": "Hari Rabu",
       "tanggal": "30 Desember 2026",
-      "waktu": "Ba'da Shubuh",
-      "pemateri": "Ustadz Bahriawan, MA",
-      "tema": "Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi"
+      "waktu": "Ba'da Maghrib",
+      "pemateri": "Ustadz Husni Abadi, SH",
+      "tema": "Hukum Waris dalam Islam"
     },
     {
       "hari": "Hari Rabu",
       "tanggal": "30 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz Husni Abadi, SH",
-      "tema": "Hukum Waris dalam Islam"
+      "waktu": "Ba'da Shubuh",
+      "pemateri": "Ustadz Bahriawan, MA",
+      "tema": "Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi"
     }
   ],
   "bankName": "CIMB Niaga Syariah",
@@ -6285,4 +6488,142 @@
 </script>
 
 
+
+<!-- Halaman Al-Qur'an Digital (114 Surah dari quran-json-master) -->
+<div class="quran-page-overlay" id="quranPageOverlay" aria-hidden="true">
+  <div class="quran-shell">
+    <div class="quran-header">
+      <button type="button" class="dzikir-back-btn" id="quranBackBtn" onclick="quranGoBack()">← Beranda</button>
+      <div class="dzikir-header-title font-bakbak" id="quranHeaderTitle">Al-Qur'an</div>
+      <div style="width:72px;"></div>
+    </div>
+
+    <div id="quranListView">
+      <input type="text" class="quran-search-input" id="quranSearchInput" placeholder="Cari nomor atau nama surah..." oninput="renderQuranSurahList(this.value)">
+      <div class="quran-info-note">
+        Pastikan folder <b>quran-json/surah/</b> berada sejajar dengan <b>index.html</b> agar seluruh 114 surah bisa dibaca secara offline.
+      </div>
+      <div class="quran-surah-list" id="quranSurahList"></div>
+    </div>
+
+    <div id="quranReaderView" style="display:none;">
+      <div id="quranAyahContainer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // === Modul Al-Qur'an Digital (114 Surah dari quran-json-master) ===
+  const QURAN_SURAH_META = [{"number": 1, "name": "الفاتحة", "name_latin": "Al-Fatihah", "ayah": 7, "id_name": "Pembukaan"}, {"number": 2, "name": "البقرة", "name_latin": "Al-Baqarah", "ayah": 286, "id_name": "Sapi"}, {"number": 3, "name": "اٰل عمران", "name_latin": "Ali 'Imran", "ayah": 200, "id_name": "Keluarga Imran"}, {"number": 4, "name": "النساۤء", "name_latin": "An-Nisa'", "ayah": 176, "id_name": "Wanita"}, {"number": 5, "name": "الماۤئدة", "name_latin": "Al-Ma'idah", "ayah": 120, "id_name": "Hidangan"}, {"number": 6, "name": "الانعام", "name_latin": "Al-An'am", "ayah": 165, "id_name": "Binatang Ternak"}, {"number": 7, "name": "الاعراف", "name_latin": "Al-A'raf", "ayah": 206, "id_name": "Tempat Tertinggi"}, {"number": 8, "name": "الانفال", "name_latin": "Al-Anfal", "ayah": 75, "id_name": "Rampasan Perang"}, {"number": 9, "name": "التوبة", "name_latin": "At-Taubah", "ayah": 129, "id_name": "Pengampunan"}, {"number": 10, "name": "يونس", "name_latin": "Yunus", "ayah": 109, "id_name": "Yunus"}, {"number": 11, "name": "هود", "name_latin": "Hud", "ayah": 123, "id_name": "Hud"}, {"number": 12, "name": "يوسف", "name_latin": "Yusuf", "ayah": 111, "id_name": "Yusuf"}, {"number": 13, "name": "الرّعد", "name_latin": "Ar-Ra'd", "ayah": 43, "id_name": "Guruh"}, {"number": 14, "name": "ابرٰهيم", "name_latin": "Ibrahim", "ayah": 52, "id_name": "Ibrahim"}, {"number": 15, "name": "الحجر", "name_latin": "Al-Hijr", "ayah": 99, "id_name": "Hijr"}, {"number": 16, "name": "النحل", "name_latin": "An-Nahl", "ayah": 128, "id_name": "Lebah"}, {"number": 17, "name": "الاسراۤء", "name_latin": "Al-Isra'", "ayah": 111, "id_name": "Memperjalankan Malam Hari"}, {"number": 18, "name": "الكهف", "name_latin": "Al-Kahf", "ayah": 110, "id_name": "Goa"}, {"number": 19, "name": "مريم", "name_latin": "Maryam", "ayah": 98, "id_name": "Maryam"}, {"number": 20, "name": "طٰهٰ", "name_latin": "Taha", "ayah": 135, "id_name": "Taha"}, {"number": 21, "name": "الانبياۤء", "name_latin": "Al-Anbiya'", "ayah": 112, "id_name": "Para Nabi"}, {"number": 22, "name": "الحج", "name_latin": "Al-Hajj", "ayah": 78, "id_name": "Haji"}, {"number": 23, "name": "المؤمنون", "name_latin": "Al-Mu'minun", "ayah": 118, "id_name": "Orang-Orang Mukmin"}, {"number": 24, "name": "النّور", "name_latin": "An-Nur", "ayah": 64, "id_name": "Cahaya"}, {"number": 25, "name": "الفرقان", "name_latin": "Al-Furqan", "ayah": 77, "id_name": "Pembeda"}, {"number": 26, "name": "الشعراۤء", "name_latin": "Asy-Syu'ara'", "ayah": 227, "id_name": "Para Penyair"}, {"number": 27, "name": "النمل", "name_latin": "An-Naml", "ayah": 93, "id_name": "Semut-semut"}, {"number": 28, "name": "القصص", "name_latin": "Al-Qasas", "ayah": 88, "id_name": "Kisah-Kisah"}, {"number": 29, "name": "العنكبوت", "name_latin": "Al-'Ankabut", "ayah": 69, "id_name": "Laba-Laba"}, {"number": 30, "name": "الرّوم", "name_latin": "Ar-Rum", "ayah": 60, "id_name": "Romawi"}, {"number": 31, "name": "لقمٰن", "name_latin": "Luqman", "ayah": 34, "id_name": "Luqman"}, {"number": 32, "name": "السّجدة", "name_latin": "As-Sajdah", "ayah": 30, "id_name": "Sajdah"}, {"number": 33, "name": "الاحزاب", "name_latin": "Al-Ahzab", "ayah": 73, "id_name": "Golongan Yang Bersekutu"}, {"number": 34, "name": "سبأ", "name_latin": "Saba'", "ayah": 54, "id_name": "Saba'"}, {"number": 35, "name": "فاطر", "name_latin": "Fatir", "ayah": 45, "id_name": "Maha Pencipta"}, {"number": 36, "name": "يٰسۤ", "name_latin": "Yasin", "ayah": 83, "id_name": "Yasin"}, {"number": 37, "name": "الصّٰۤفّٰت", "name_latin": "As-Saffat", "ayah": 182, "id_name": "Barisan-Barisan"}, {"number": 38, "name": "ص", "name_latin": "Sad", "ayah": 88, "id_name": "Sad"}, {"number": 39, "name": "الزمر", "name_latin": "Az-Zumar", "ayah": 75, "id_name": "Rombongan"}, {"number": 40, "name": "غافر", "name_latin": "Gafir", "ayah": 85, "id_name": "Maha Pengampun"}, {"number": 41, "name": "فصّلت", "name_latin": "Fussilat", "ayah": 54, "id_name": "Yang Dijelaskan"}, {"number": 42, "name": "الشورى", "name_latin": "Asy-Syura", "ayah": 53, "id_name": "Musyawarah"}, {"number": 43, "name": "الزخرف", "name_latin": "Az-Zukhruf", "ayah": 89, "id_name": "Perhiasan"}, {"number": 44, "name": "الدخان", "name_latin": "Ad-Dukhan", "ayah": 59, "id_name": "Kabut"}, {"number": 45, "name": "الجاثية", "name_latin": "Al-Jasiyah", "ayah": 37, "id_name": "Berlutut"}, {"number": 46, "name": "الاحقاف", "name_latin": "Al-Ahqaf", "ayah": 35, "id_name": "Bukit Pasir"}, {"number": 47, "name": "محمّد", "name_latin": "Muhammad", "ayah": 38, "id_name": "Muhammad"}, {"number": 48, "name": "الفتح", "name_latin": "Al-Fath", "ayah": 29, "id_name": "Kemenangan"}, {"number": 49, "name": "الحجرٰت", "name_latin": "Al-Hujurat", "ayah": 18, "id_name": "Kamar-Kamar"}, {"number": 50, "name": "ق", "name_latin": "Qaf", "ayah": 45, "id_name": "Qaf"}, {"number": 51, "name": "الذّٰريٰت", "name_latin": "Az-Zariyat", "ayah": 60, "id_name": "Angin yang Menerbangkan"}, {"number": 52, "name": "الطور", "name_latin": "At-Tur", "ayah": 49, "id_name": "Bukit Tursina"}, {"number": 53, "name": "النجم", "name_latin": "An-Najm", "ayah": 62, "id_name": "Bintang"}, {"number": 54, "name": "القمر", "name_latin": "Al-Qamar", "ayah": 55, "id_name": "Bulan"}, {"number": 55, "name": "الرحمن", "name_latin": "Ar-Rahman", "ayah": 78, "id_name": "Maha Pengasih"}, {"number": 56, "name": "الواقعة", "name_latin": "Al-Waqi'ah", "ayah": 96, "id_name": "Hari Kiamat"}, {"number": 57, "name": "الحديد", "name_latin": "Al-Hadid", "ayah": 29, "id_name": "Besi"}, {"number": 58, "name": "المجادلة", "name_latin": "Al-Mujadalah", "ayah": 22, "id_name": "Gugatan"}, {"number": 59, "name": "الحشر", "name_latin": "Al-Hasyr", "ayah": 24, "id_name": "Pengusiran"}, {"number": 60, "name": "الممتحنة", "name_latin": "Al-Mumtahanah", "ayah": 13, "id_name": "Wanita Yang Diuji"}, {"number": 61, "name": "الصّفّ", "name_latin": "As-Saff", "ayah": 14, "id_name": "Barisan"}, {"number": 62, "name": "الجمعة", "name_latin": "Al-Jumu'ah", "ayah": 11, "id_name": "Jumat"}, {"number": 63, "name": "المنٰفقون", "name_latin": "Al-Munafiqun", "ayah": 11, "id_name": "Orang-Orang Munafik"}, {"number": 64, "name": "التغابن", "name_latin": "At-Tagabun", "ayah": 18, "id_name": "Pengungkapan Kesalahan"}, {"number": 65, "name": "الطلاق", "name_latin": "At-Talaq", "ayah": 12, "id_name": "Talak"}, {"number": 66, "name": "التحريم", "name_latin": "At-Tahrim", "ayah": 12, "id_name": "Pengharaman"}, {"number": 67, "name": "الملك", "name_latin": "Al-Mulk", "ayah": 30, "id_name": "Kerajaan"}, {"number": 68, "name": "القلم", "name_latin": "Al-Qalam", "ayah": 52, "id_name": "Pena"}, {"number": 69, "name": "الحاۤقّة", "name_latin": "Al-Haqqah", "ayah": 52, "id_name": "Hari Kiamat"}, {"number": 70, "name": "المعارج", "name_latin": "Al-Ma'arij", "ayah": 44, "id_name": "Tempat Naik"}, {"number": 71, "name": "نوح", "name_latin": "Nuh", "ayah": 28, "id_name": "Nuh"}, {"number": 72, "name": "الجن", "name_latin": "Al-Jinn", "ayah": 28, "id_name": "Jin"}, {"number": 73, "name": "المزّمّل", "name_latin": "Al-Muzzammil", "ayah": 20, "id_name": "Orang Yang Berselimut"}, {"number": 74, "name": "المدّثّر", "name_latin": "Al-Muddassir", "ayah": 56, "id_name": "Orang Yang Berkemul"}, {"number": 75, "name": "القيٰمة", "name_latin": "Al-Qiyamah", "ayah": 40, "id_name": "Hari Kiamat"}, {"number": 76, "name": "الانسان", "name_latin": "Al-Insan", "ayah": 31, "id_name": "Manusia"}, {"number": 77, "name": "المرسلٰت", "name_latin": "Al-Mursalat", "ayah": 50, "id_name": "Malaikat Yang Diutus"}, {"number": 78, "name": "النبأ", "name_latin": "An-Naba'", "ayah": 40, "id_name": "Berita Besar"}, {"number": 79, "name": "النّٰزعٰت", "name_latin": "An-Nazi'at", "ayah": 46, "id_name": "Malaikat Yang Mencabut"}, {"number": 80, "name": "عبس", "name_latin": "'Abasa", "ayah": 42, "id_name": "Bermuka Masam"}, {"number": 81, "name": "التكوير", "name_latin": "At-Takwir", "ayah": 29, "id_name": "Penggulungan"}, {"number": 82, "name": "الانفطار", "name_latin": "Al-Infitar", "ayah": 19, "id_name": "Terbelah"}, {"number": 83, "name": "المطفّفين", "name_latin": "Al-Mutaffifin", "ayah": 36, "id_name": "Orang-Orang Curang"}, {"number": 84, "name": "الانشقاق", "name_latin": "Al-Insyiqaq", "ayah": 25, "id_name": "Terbelah"}, {"number": 85, "name": "البروج", "name_latin": "Al-Buruj", "ayah": 22, "id_name": "Gugusan Bintang"}, {"number": 86, "name": "الطارق", "name_latin": "At-Tariq", "ayah": 17, "id_name": "Yang Datang Di Malam Hari"}, {"number": 87, "name": "الاعلى", "name_latin": "Al-A'la", "ayah": 19, "id_name": "Maha Tinggi"}, {"number": 88, "name": "الغاشية", "name_latin": "Al-Gasyiyah", "ayah": 26, "id_name": "Hari Kiamat"}, {"number": 89, "name": "الفجر", "name_latin": "Al-Fajr", "ayah": 30, "id_name": "Fajar"}, {"number": 90, "name": "البلد", "name_latin": "Al-Balad", "ayah": 20, "id_name": "Negeri"}, {"number": 91, "name": "الشمس", "name_latin": "Asy-Syams", "ayah": 15, "id_name": "Matahari"}, {"number": 92, "name": "الّيل", "name_latin": "Al-Lail", "ayah": 21, "id_name": "Malam"}, {"number": 93, "name": "الضحى", "name_latin": "Ad-Duha", "ayah": 11, "id_name": "Duha"}, {"number": 94, "name": "الشرح", "name_latin": "Asy-Syarh", "ayah": 8, "id_name": "Lapang"}, {"number": 95, "name": "التين", "name_latin": "At-Tin", "ayah": 8, "id_name": "Buah Tin"}, {"number": 96, "name": "العلق", "name_latin": "Al-'Alaq", "ayah": 19, "id_name": "Segumpal Darah"}, {"number": 97, "name": "القدر", "name_latin": "Al-Qadr", "ayah": 5, "id_name": "Kemuliaan"}, {"number": 98, "name": "البيّنة", "name_latin": "Al-Bayyinah", "ayah": 8, "id_name": "Bukti Nyata"}, {"number": 99, "name": "الزلزلة", "name_latin": "Az-Zalzalah", "ayah": 8, "id_name": "Guncangan"}, {"number": 100, "name": "العٰديٰت", "name_latin": "Al-'Adiyat", "ayah": 11, "id_name": "Kuda Yang Berlari Kencang"}, {"number": 101, "name": "القارعة", "name_latin": "Al-Qari'ah", "ayah": 11, "id_name": "Hari Kiamat"}, {"number": 102, "name": "التكاثر", "name_latin": "At-Takasur", "ayah": 8, "id_name": "Bermegah-Megahan"}, {"number": 103, "name": "العصر", "name_latin": "Al-'Asr", "ayah": 3, "id_name": "Asar"}, {"number": 104, "name": "الهمزة", "name_latin": "Al-Humazah", "ayah": 9, "id_name": "Pengumpat"}, {"number": 105, "name": "الفيل", "name_latin": "Al-Fil", "ayah": 5, "id_name": "Gajah"}, {"number": 106, "name": "قريش", "name_latin": "Quraisy", "ayah": 4, "id_name": "Quraisy"}, {"number": 107, "name": "الماعون", "name_latin": "Al-Ma'un", "ayah": 7, "id_name": "Barang Yang Berguna"}, {"number": 108, "name": "الكوثر", "name_latin": "Al-Kausar", "ayah": 3, "id_name": "Pemberian Yang Banyak"}, {"number": 109, "name": "الكٰفرون", "name_latin": "Al-Kafirun", "ayah": 6, "id_name": "Orang-Orang kafir"}, {"number": 110, "name": "النصر", "name_latin": "An-Nasr", "ayah": 3, "id_name": "Pertolongan"}, {"number": 111, "name": "اللهب", "name_latin": "Al-Lahab", "ayah": 5, "id_name": "Api Yang Bergejolak"}, {"number": 112, "name": "الاخلاص", "name_latin": "Al-Ikhlas", "ayah": 4, "id_name": "Ikhlas"}, {"number": 113, "name": "الفلق", "name_latin": "Al-Falaq", "ayah": 5, "id_name": "Subuh"}, {"number": 114, "name": "الناس", "name_latin": "An-Nas", "ayah": 6, "id_name": "Manusia"}];
+  let quranMode = "list";
+
+  function openQuranPage() {
+    const overlay = document.getElementById("quranPageOverlay");
+    if (!overlay) return;
+    overlay.classList.add("active");
+    overlay.setAttribute("aria-hidden", "false");
+    showQuranList();
+  }
+
+  function closeQuranPage() {
+    const overlay = document.getElementById("quranPageOverlay");
+    if (!overlay) return;
+    overlay.classList.remove("active");
+    overlay.setAttribute("aria-hidden", "true");
+  }
+
+  function quranGoBack() {
+    if (quranMode === "reader") {
+      showQuranList();
+    } else {
+      closeQuranPage();
+    }
+  }
+
+  function showQuranList() {
+    quranMode = "list";
+    document.getElementById("quranHeaderTitle").textContent = "Al-Qur'an";
+    document.getElementById("quranBackBtn").textContent = "← Beranda";
+    document.getElementById("quranListView").style.display = "block";
+    document.getElementById("quranReaderView").style.display = "none";
+    const inp = document.getElementById("quranSearchInput");
+    renderQuranSurahList(inp ? inp.value : "");
+  }
+
+  function renderQuranSurahList(query) {
+    const container = document.getElementById("quranSurahList");
+    if (!container) return;
+    const q = (query || "").trim().toLowerCase();
+    const filtered = QURAN_SURAH_META.filter(s =>
+      !q ||
+      String(s.number).includes(q) ||
+      s.name_latin.toLowerCase().includes(q) ||
+      (s.id_name || "").toLowerCase().includes(q)
+    );
+    container.innerHTML = filtered.map(s => `
+      <div class="quran-surah-item" onclick="loadQuranSurah(${s.number})">
+        <div class="quran-surah-num">${s.number}</div>
+        <div class="quran-surah-meta">
+          <div class="quran-surah-latin">${s.name_latin}</div>
+          <div class="quran-surah-sub">${s.id_name} • ${s.ayah} ayat</div>
+        </div>
+        <div class="quran-surah-arab">${s.name}</div>
+      </div>
+    `).join("");
+  }
+
+  async function loadQuranSurah(num) {
+    quranMode = "reader";
+    const meta = QURAN_SURAH_META.find(s => s.number === num);
+    document.getElementById("quranHeaderTitle").textContent = meta ? meta.name_latin : ("Surah " + num);
+    document.getElementById("quranBackBtn").textContent = "← Daftar";
+    document.getElementById("quranListView").style.display = "none";
+    document.getElementById("quranReaderView").style.display = "block";
+    const box = document.getElementById("quranAyahContainer");
+    box.innerHTML = `<div class="quran-info-note">Memuat surah...</div>`;
+
+    const cacheKey = "quran_surah_cache_" + num;
+    let jsonData = null;
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) jsonData = JSON.parse(cached);
+    } catch (e) {}
+
+    if (!jsonData) {
+      try {
+        const res = await fetch("./quran-json/surah/" + num + ".json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        jsonData = await res.json();
+        try { localStorage.setItem(cacheKey, JSON.stringify(jsonData)); } catch (e) {}
+      } catch (err) {
+        box.innerHTML = `<div class="quran-info-note">Gagal memuat <b>./quran-json/surah/${num}.json</b>. Pastikan folder <b>quran-json/surah/</b> sudah diunggah sejajar dengan <b>index.html</b> (dan diakses melalui http/https, bukan file://).</div>`;
+        return;
+      }
+    }
+
+    const inner = jsonData[String(num)];
+    if (!inner || !inner.text) {
+      box.innerHTML = `<div class="quran-info-note">Format data surah tidak sesuai.</div>`;
+      return;
+    }
+    const transMap = (inner.translations && inner.translations.id && inner.translations.id.text) ? inner.translations.id.text : {};
+    const ayahKeys = Object.keys(inner.text).sort((a, b) => Number(a) - Number(b));
+    let htmlOut = "";
+    if (num !== 1 && num !== 9) {
+      htmlOut += `<div class="quran-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>`;
+    }
+    htmlOut += ayahKeys.map(k => `
+      <div class="quran-ayah-card">
+        <div class="quran-ayah-head">
+          <span class="quran-ayah-badge">Ayat ${k}</span>
+        </div>
+        <div class="quran-ayah-arab">${inner.text[k]}</div>
+        <div class="quran-ayah-trans">${transMap[k] || ""}</div>
+      </div>
+    `).join("");
+    box.innerHTML = htmlOut;
+    document.getElementById("quranPageOverlay").scrollTop = 0;
+  }
+
+</script>
 </body></html>
