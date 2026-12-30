@@ -2496,7 +2496,7 @@
       <div class="hijri-text" id="live-hijri">22 Rajab 1448 H</div>
     </div>
     <div class="header-right" style="margin-left:auto;">
-      <div class="clock-pill font-bakbak" id="live-clock">03:34:28</div>
+      <div class="clock-pill font-bakbak" id="live-clock">06:43:30</div>
     </div>
   </header>
 
@@ -2507,19 +2507,19 @@
     <div class="next-prayer-bar">
       <div>
         <div class="np-label">Menuju Waktu Shalat</div>
-        <div class="np-name" id="next-prayer-name">Shubuh</div>
+        <div class="np-name" id="next-prayer-name">Dzuhur</div>
       </div>
-      <div class="np-countdown font-bakbak" id="next-prayer-countdown">01:04:32</div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">05:41:30</div>
     </div>
   </section>
 
   <!-- Bar Jadwal Shalat Setiap Hari (Sesuai Kemenag Kota Denpasar - Tanpa Imsak) -->
   <div class="section-title">
-    <span>Jadwal Shalat Kemenag</span>
+    <span>Jadwal Shalat</span>
     <span class="sub-badge" id="ui-city">Kota Denpasar (WITA)</span>
   </div>
   <div class="prayer-grid" id="prayer-grid">
-        <div class="prayer-card active">
+        <div class="prayer-card ">
           <div class="p-name">Shubuh</div>
           <div class="p-time font-bakbak">04:39</div>
         </div>
@@ -2529,7 +2529,7 @@
           <div class="p-time font-bakbak">06:00</div>
         </div>
       
-        <div class="prayer-card ">
+        <div class="prayer-card active">
           <div class="p-name">Dzuhur</div>
           <div class="p-time font-bakbak">12:25</div>
         </div>
@@ -2575,18 +2575,18 @@
   </div>
   <!-- Tombol Dzikir Pagi & Petang<!-- Tombol Dzikir Pagi & Petang<!-- Tombol Dzikir Pagi & Petang (Realtime Highlight) -->
   <div class="dzikir-quick-bar" id="dzikir-quick-bar">
-    <button type="button" class="dzikir-quick-btn" id="btnQuickDzikirPagi" onclick="openDzikirPage('pagi')">
+    <button type="button" class="dzikir-quick-btn active-time" id="btnQuickDzikirPagi" onclick="openDzikirPage('pagi')">
       <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"></circle><circle cx="50" cy="50" r="14" fill="#f7dc4f"></circle><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"></line><line x1="50" y1="69" x2="50" y2="78"></line><line x1="22" y1="50" x2="31" y2="50"></line><line x1="69" y1="50" x2="78" y2="50"></line><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"></line><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"></line><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"></line><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"></line><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"></line><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"></line><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"></line><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"></line><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"></line><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"></line><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"></line><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"></line></g></svg>
       <div class="dq-text">
         <div class="dq-title">Dzikir Pagi</div>
-        <div class="dq-sub" id="dq-sub-pagi">Shubuh – Ashar</div>
+        <div class="dq-sub" id="dq-sub-pagi">● Waktu Dzikir Pagi</div>
       </div>
     </button>
-    <button type="button" class="dzikir-quick-btn active-time" id="btnQuickDzikirPetang" onclick="openDzikirPage('petang')">
+    <button type="button" class="dzikir-quick-btn" id="btnQuickDzikirPetang" onclick="openDzikirPage('petang')">
       <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"></circle><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"></path><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"></path><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"></path><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"></path></svg>
       <div class="dq-text">
         <div class="dq-title">Dzikir Petang</div>
-        <div class="dq-sub" id="dq-sub-petang">● Waktu Dzikir Petang</div>
+        <div class="dq-sub" id="dq-sub-petang">Waktu Dzikir Petang</div>
       </div>
     </button>
   </div>
@@ -2604,11 +2604,11 @@
           <div class="ramadhan-unit">Hari</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-hours">20</div>
+          <div class="ramadhan-num font-bakbak" id="rm-hours">17</div>
           <div class="ramadhan-unit">Jam</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-minutes">25</div>
+          <div class="ramadhan-num font-bakbak" id="rm-minutes">16</div>
           <div class="ramadhan-unit">Menit</div>
         </div>
       </div>
@@ -3321,7 +3321,7 @@
           <div class="program-title">Kajian Rutin Ummahat:</div>
           <a class="prog-info-btn" href="https://wa.me/6281338739570?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Rutin%20Ummahat%20(Bu%20Nurchasanah)." target="_blank" rel="noopener">💬 Info</a>
         </div>
-        <div class="program-right">Kajian setiap pekan 2 dan 4</div>
+        <div class="program-right">Kajian setiap pekan 2 dan 4 setiap bulan. Info kajian ummahat : Ibu Nurchasanah</div>
       </div>
     
       <div class="program-pill">
@@ -3455,7 +3455,7 @@
       <button class="btn-close" onclick="closeAllModals()">Tutup</button>
     </div>
     <div class="modal-body">
-      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (03.34.28)</div>
+      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (06.43.30)</div>
 
       <div class="form-row">
         <div class="form-group">
@@ -4290,7 +4290,7 @@
 
   /*__DEFAULT_DATA_START__*/
     const defaultData = {
-  "dataVersion": "ver-1798659268809",
+  "dataVersion": "ver-1798670610399",
   "mosqueName": "Masjid Al-Furqon",
   "city": "Kota Denpasar (WITA)",
   "theme": "blue-gold",
@@ -4336,11 +4336,11 @@
   "programRutin": [
     {
       "title": "Belajar Al Qur'an:",
-      "desc": "Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya."
+      "desc": "Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya. Info Tahsin : Ustadz Andri Kurniawan"
     },
     {
       "title": "Kajian Rutin Ummahat:",
-      "desc": "Kajian setiap pekan 2 dan 4"
+      "desc": "Kajian setiap pekan 2 dan 4 setiap bulan. Info kajian ummahat : Ibu Nurchasanah"
     },
     {
       "title": "Tahsinul Qur'an Ummahat:",
@@ -4348,11 +4348,11 @@
     },
     {
       "title": "TPQ Masjid Al Furqon:",
-      "desc": "Senin–Jum'at ba'da Ashar dan ba'da Maghrib."
+      "desc": "Senin–Jum'at ba'da Ashar dan ba'da Maghrib. Info TPQ : Ustadz Wahyu"
     },
     {
       "title": "Kajian Mualaf:",
-      "desc": "Tidak ada kajian pekan ini"
+      "desc": "Kajian setiap pekan 1 dan pekan 3 setiap bulan. Info : MCIP Bali - Pak Haskoro"
     }
   ],
   "kajianSepekan": [
@@ -6198,7 +6198,7 @@
       if (currentDzikirTab === "pagi") {
         refBar.innerHTML = 'Dzikir Pagi';
       } else {
-        refBar.innerHTML = 'Dzikir Petang • Dibaca setelah Ashar hingga malam';
+        refBar.innerHTML = 'Dzikir Petang';
       }
     }
     const list = DZIKIR_DATA[currentDzikirTab] || [];
