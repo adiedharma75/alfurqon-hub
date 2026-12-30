@@ -2623,11 +2623,11 @@
   <header class="app-header">
     <div class="header-left">
       <h1 id="ui-mosque-name">Masjid Al-Furqon</h1>
-      <div class="date-text" id="live-date">Selasa, 29 Desember 2026</div>
-      <div class="hijri-text" id="live-hijri">20 Rajab 1448 H</div>
+      <div class="date-text" id="live-date">Rabu, 30 Desember 2026</div>
+      <div class="hijri-text" id="live-hijri">21 Rajab 1448 H</div>
     </div>
     <div class="header-right" style="margin-left:auto;">
-      <div class="clock-pill font-bakbak" id="live-clock">07:10:43</div>
+      <div class="clock-pill font-bakbak" id="live-clock">23:32:37</div>
     </div>
   </header>
 
@@ -2638,9 +2638,9 @@
     <div class="next-prayer-bar">
       <div>
         <div class="np-label">Menuju Waktu Shalat</div>
-        <div class="np-name" id="next-prayer-name">Dzuhur</div>
+        <div class="np-name" id="next-prayer-name">Shubuh</div>
       </div>
-      <div class="np-countdown font-bakbak" id="next-prayer-countdown">05:11:17</div>
+      <div class="np-countdown font-bakbak" id="next-prayer-countdown">05:06:23</div>
     </div>
   </section>
 
@@ -2648,7 +2648,7 @@
   <div class="sound-bar" style="gap:8px; align-items:center;">
     <button type="button" class="pill-btn active" style="padding:7px 12px; font-size:0.75rem; flex-shrink:0;" onclick="refreshAppPage()">🔄 Update</button>
     <div class="update-marquee-wrap" aria-live="polite">
-      <span class="update-marquee-track" id="ui-running-text">tekan update untuk mendapatkan informasi terbaru</span>
+      <span class="update-marquee-track" id="ui-running-text" style="animation-duration: 11s;">tekan update untuk mendapatkan informasi terbaru</span>
     </div>
   </div>
 
@@ -2668,51 +2668,51 @@
     <span class="sub-badge" id="ui-city">Kota Denpasar (WITA)</span>
   </div>
   <div class="prayer-grid" id="prayer-grid">
-        <div class="prayer-card ">
+        <div class="prayer-card active">
           <div class="p-name">Shubuh</div>
-          <div class="p-time font-bakbak">04:36</div>
+          <div class="p-time font-bakbak">04:39</div>
         </div>
       
         <div class="prayer-card ">
           <div class="p-name">Terbit</div>
-          <div class="p-time font-bakbak">05:56</div>
+          <div class="p-time font-bakbak">06:00</div>
         </div>
       
-        <div class="prayer-card active">
+        <div class="prayer-card ">
           <div class="p-name">Dzuhur</div>
-          <div class="p-time font-bakbak">12:22</div>
+          <div class="p-time font-bakbak">12:25</div>
         </div>
       
         <div class="prayer-card ">
           <div class="p-name">Ashar</div>
-          <div class="p-time font-bakbak">15:48</div>
+          <div class="p-time font-bakbak">15:51</div>
         </div>
       
         <div class="prayer-card ">
           <div class="p-name">Maghrib</div>
-          <div class="p-time font-bakbak">18:41</div>
+          <div class="p-time font-bakbak">18:43</div>
         </div>
       
         <div class="prayer-card ">
           <div class="p-name">Isya</div>
-          <div class="p-time font-bakbak">19:57</div>
+          <div class="p-time font-bakbak">20:00</div>
         </div>
       </div>
 
   <!-- Tombol Dzikir Pagi & Petang (Realtime Highlight) -->
   <div class="dzikir-quick-bar" id="dzikir-quick-bar">
     <button type="button" class="dzikir-quick-btn" id="btnQuickDzikirPagi" onclick="openDzikirPage('pagi')">
-      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="#f7dc4f"/><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"/><line x1="50" y1="69" x2="50" y2="78"/><line x1="22" y1="50" x2="31" y2="50"/><line x1="69" y1="50" x2="78" y2="50"/><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"/><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"/><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"/><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"/><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"/><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"/><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"/><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"/><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"/><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"/><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"/><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"/></g></svg>
+      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"></circle><circle cx="50" cy="50" r="14" fill="#f7dc4f"></circle><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"></line><line x1="50" y1="69" x2="50" y2="78"></line><line x1="22" y1="50" x2="31" y2="50"></line><line x1="69" y1="50" x2="78" y2="50"></line><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"></line><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"></line><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"></line><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"></line><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"></line><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"></line><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"></line><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"></line><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"></line><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"></line><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"></line><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"></line></g></svg>
       <div class="dq-text">
         <div class="dq-title">Dzikir Pagi</div>
         <div class="dq-sub" id="dq-sub-pagi">Shubuh – Ashar</div>
       </div>
     </button>
-    <button type="button" class="dzikir-quick-btn" id="btnQuickDzikirPetang" onclick="openDzikirPage('petang')">
-      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"/><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"/><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"/><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"/><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"/></svg>
+    <button type="button" class="dzikir-quick-btn active-time" id="btnQuickDzikirPetang" onclick="openDzikirPage('petang')">
+      <svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"></circle><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"></path><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"></path><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"></path><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"></path></svg>
       <div class="dq-text">
         <div class="dq-title">Dzikir Petang</div>
-        <div class="dq-sub" id="dq-sub-petang">Dzikir Petang</div>
+        <div class="dq-sub" id="dq-sub-petang">● Waktu Dzikir Petang</div>
       </div>
     </button>
   </div>
@@ -2726,15 +2726,15 @@
     <div id="ramadhan-countdown-content">
       <div class="ramadhan-grid">
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-days">39</div>
+          <div class="ramadhan-num font-bakbak" id="rm-days">38</div>
           <div class="ramadhan-unit">Hari</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-hours">16</div>
+          <div class="ramadhan-num font-bakbak" id="rm-hours">00</div>
           <div class="ramadhan-unit">Jam</div>
         </div>
         <div class="ramadhan-box">
-          <div class="ramadhan-num font-bakbak" id="rm-minutes">49</div>
+          <div class="ramadhan-num font-bakbak" id="rm-minutes">27</div>
           <div class="ramadhan-unit">Menit</div>
         </div>
       </div>
@@ -2816,52 +2816,7 @@
     <div class="section-title">
       <span>Jadwal Kajian Sepekan</span>
     </div>
-    <div class="kajian-list" id="ui-kajian-home-list">
-      <div class="kajian-item upcoming-highlight">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Selasa</span>
-            <span class="kajian-tanggal"> • 29 Desember 2026</span>
-            <span class="kajian-badge-next">Akan Datang</span>
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz Heri Hariadi,LC<br>
-          <strong>Tema:</strong> Fiqih Sunnah karya Sayyid Sabiq
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Rabu</span>
-            <span class="kajian-tanggal"> • 30 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz Husni Abadi, SH<br>
-          <strong>Tema:</strong> Hukum Waris dalam Islam
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Rabu</span>
-            <span class="kajian-tanggal"> • 30 Desember 2026</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Shubuh</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ustadz Bahriawan, MA<br>
-          <strong>Tema:</strong> Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi
-        </div>
-      </div>
-    </div>
+    <div class="kajian-list" id="ui-kajian-home-list"><div class="kajian-item"><div class="kajian-meta">Belum ada jadwal kajian mendatang.</div></div></div>
   </div>
 
   <!-- Menu Info Ramadhan 1448 H -->
@@ -3482,7 +3437,7 @@
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Belajar Al Qur'an:</div>
-          <a class="prog-info-btn" href="https://wa.me/6285739125619?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20Belajar%20Al%20Qur%27an%20%28Ustadz%20Andri%29." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/6285739125619?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20Belajar%20Al%20Qur'an%20(Ustadz%20Andri)." target="_blank" rel="noopener">💬 Info</a>
         </div>
         <div class="program-right">Pemula Senin–Jum'at ba'da Shubuh; Lanjutan Senin dan Rabu ba'da Isya.</div>
       </div>
@@ -3490,7 +3445,7 @@
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Kajian Rutin Ummahat:</div>
-          <a class="prog-info-btn" href="https://wa.me/6281338739570?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Rutin%20Ummahat%20%28Bu%20Nurchasanah%29." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/6281338739570?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Rutin%20Ummahat%20(Bu%20Nurchasanah)." target="_blank" rel="noopener">💬 Info</a>
         </div>
         <div class="program-right">Ahad ba'da Ashar, 27 Desember 2026; Ustadz Nur Asyur Satta; tema “Berdamai dengan Kenyataan tapi Jangan Kehilangan Harapan”.</div>
       </div>
@@ -3498,6 +3453,7 @@
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Tahsinul Qur'an Ummahat:</div>
+          
         </div>
         <div class="program-right">Senin, Kamis dan Sabtu, 10.00–12.00 WITA bersama Ustadzah Ningsih.</div>
       </div>
@@ -3505,7 +3461,7 @@
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">TPQ Masjid Al Furqon:</div>
-          <a class="prog-info-btn" href="https://wa.me/6285737725399?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20TPQ%20Al%20Furqon%20%28Ustadz%20Wahyu%29." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/6285737725399?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20TPQ%20Al%20Furqon%20(Ustadz%20Wahyu)." target="_blank" rel="noopener">💬 Info</a>
         </div>
         <div class="program-right">Senin–Jum'at ba'da Ashar dan ba'da Maghrib.</div>
       </div>
@@ -3513,7 +3469,7 @@
       <div class="program-pill">
         <div class="program-left">
           <div class="program-title">Kajian Mualaf:</div>
-          <a class="prog-info-btn" href="https://wa.me/628155781100?text=Assalamu%27alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Mualaf%20MCIP%20Bali%20%28Pak%20Haskoro%29." target="_blank" rel="noopener">💬 Info</a>
+          <a class="prog-info-btn" href="https://wa.me/628155781100?text=Assalamu'alaikum%2C%20saya%20ingin%20bertanya%20info%20Kajian%20Mualaf%20MCIP%20Bali%20(Pak%20Haskoro)." target="_blank" rel="noopener">💬 Info</a>
         </div>
         <div class="program-right">Tidak ada kajian pekan ini</div>
       </div>
@@ -3632,7 +3588,7 @@
       <button class="btn-close" onclick="closeAllModals()">Tutup</button>
     </div>
     <div class="modal-body">
-      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (07.10.43)</div>
+      <div class="autosave-badge" id="autosaveStatus">✅ Tersimpan otomatis (23.32.37)</div>
 
       <div class="form-row">
         <div class="form-group">
@@ -4070,16 +4026,16 @@
         <div class="form-row">
           <div class="form-group">
             <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[7].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
+            <input type="text" value="Ba'da Shubuh" oninput="tempKajianEditor[7].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
           </div>
           <div class="form-group">
             <label>Pemateri</label>
-            <input type="text" value="Ustadz Husni Abadi, SH" oninput="tempKajianEditor[7].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
+            <input type="text" value="Ustadz Bahriawan, MA" oninput="tempKajianEditor[7].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Tema</label>
-          <input type="text" value="Hukum Waris dalam Islam" oninput="tempKajianEditor[7].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
+          <input type="text" value="Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi" oninput="tempKajianEditor[7].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
         </div>
       </div>
     
@@ -4101,16 +4057,16 @@
         <div class="form-row">
           <div class="form-group">
             <label>Waktu</label>
-            <input type="text" value="Ba'da Shubuh" oninput="tempKajianEditor[8].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
+            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[8].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
           </div>
           <div class="form-group">
             <label>Pemateri</label>
-            <input type="text" value="Ustadz Bahriawan, MA" oninput="tempKajianEditor[8].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
+            <input type="text" value="Ustadz Husni Abadi, SH" oninput="tempKajianEditor[8].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Tema</label>
-          <input type="text" value="Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi" oninput="tempKajianEditor[8].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
+          <input type="text" value="Hukum Waris dalam Islam" oninput="tempKajianEditor[8].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
         </div>
       </div>
     </div>
@@ -4191,10 +4147,10 @@
       <div style="width:72px;"></div>
     </div>
     <div class="dzikir-tabs">
-      <button type="button" class="dzikir-tab-btn active" id="tabDzikirPagi" onclick="switchDzikirTab('pagi')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"/><circle cx="50" cy="50" r="14" fill="#f7dc4f"/><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"/><line x1="50" y1="69" x2="50" y2="78"/><line x1="22" y1="50" x2="31" y2="50"/><line x1="69" y1="50" x2="78" y2="50"/><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"/><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"/><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"/><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"/><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"/><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"/><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"/><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"/><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"/><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"/><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"/><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"/></g></svg><span>Dzikir Pagi</span></button>
-      <button type="button" class="dzikir-tab-btn" id="tabDzikirPetang" onclick="switchDzikirTab('petang')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"/><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"/><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"/><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"/><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"/></svg><span>Dzikir Petang</span></button>
+      <button type="button" class="dzikir-tab-btn active" id="tabDzikirPagi" onclick="switchDzikirTab('pagi')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#f7dc4f" stroke-width="5"></circle><circle cx="50" cy="50" r="14" fill="#f7dc4f"></circle><g stroke="#f7dc4f" stroke-width="3.2" stroke-linecap="round"><line x1="50" y1="22" x2="50" y2="31"></line><line x1="50" y1="69" x2="50" y2="78"></line><line x1="22" y1="50" x2="31" y2="50"></line><line x1="69" y1="50" x2="78" y2="50"></line><line x1="30.2" y1="30.2" x2="36.6" y2="36.6"></line><line x1="63.4" y1="63.4" x2="69.8" y2="69.8"></line><line x1="69.8" y1="30.2" x2="63.4" y2="36.6"></line><line x1="36.6" y1="63.4" x2="30.2" y2="69.8"></line><line x1="39.3" y1="24.1" x2="42.7" y2="32.4"></line><line x1="57.3" y1="67.6" x2="60.7" y2="75.9"></line><line x1="24.1" y1="39.3" x2="32.4" y2="42.7"></line><line x1="67.6" y1="57.3" x2="75.9" y2="60.7"></line><line x1="60.7" y1="24.1" x2="57.3" y2="32.4"></line><line x1="42.7" y1="67.6" x2="39.3" y2="75.9"></line><line x1="75.9" y1="39.3" x2="67.6" y2="42.7"></line><line x1="32.4" y1="57.3" x2="24.1" y2="60.7"></line></g></svg><span>Dzikir Pagi</span></button>
+      <button type="button" class="dzikir-tab-btn" id="tabDzikirPetang" onclick="switchDzikirTab('petang')"><svg class="dzikir-svg-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#2c3e50" stroke-width="5"></circle><path d="M55 24C40.5 26 30 38.2 31.2 52.8C32.4 67.4 45 78.2 59.5 76.2C64.5 75.5 69.1 73.4 72.8 70.1C60.5 71.5 48.8 63 46.8 50.5C45 39.2 51.3 28.4 61.5 24.4C59.4 23.9 57.2 23.8 55 24Z" fill="#2c3e50"></path><path d="M62 36L63.8 40.2L68 42L63.8 43.8L62 48L60.2 43.8L56 42L60.2 40.2L62 36Z" fill="#2c3e50"></path><path d="M72 48L73.2 50.8L76 52L73.2 53.2L72 56L70.8 53.2L68 52L70.8 50.8L72 48Z" fill="#2c3e50"></path><path d="M57 54L58 56.3L60.3 57.3L58 58.3L57 60.6L56 58.3L53.7 57.3L56 56.3L57 54Z" fill="#2c3e50"></path></svg><span>Dzikir Petang</span></button>
     </div>
-    <div class="dzikir-ref-bar" id="dzikirRefBar">Dzikir Pagi" target="_blank" rel="noopener">rumaysho.com</a></div>
+    <div class="dzikir-ref-bar" id="dzikirRefBar">Dzikir Pagi" target="_blank" rel="noopener"&gt;rumaysho.com</div>
     <div id="dzikirListContainer"></div>
   </div>
 </div>
@@ -4467,7 +4423,7 @@
 
   /*__DEFAULT_DATA_START__*/
     const defaultData = {
-  "dataVersion": "ver-1798499443137",
+  "dataVersion": "ver-1798644757157",
   "mosqueName": "Masjid Al-Furqon",
   "city": "Kota Denpasar (WITA)",
   "theme": "blue-gold",
@@ -4477,12 +4433,12 @@
   "hijriOffset": 1,
   "hijriManual": "",
   "prayerCorrections": {
-    "Subuh": 0,
-    "Terbit": 0,
-    "Dzuhur": 0,
-    "Ashar": 0,
-    "Maghrib": 0,
-    "Isya": 0
+    "Subuh": 3,
+    "Terbit": 4,
+    "Dzuhur": 3,
+    "Ashar": 3,
+    "Maghrib": 2,
+    "Isya": 3
   },
   "prayers": {
     "Subuh": "04:36",
@@ -4585,16 +4541,16 @@
     {
       "hari": "Hari Rabu",
       "tanggal": "30 Desember 2026",
-      "waktu": "Ba'da Maghrib",
-      "pemateri": "Ustadz Husni Abadi, SH",
-      "tema": "Hukum Waris dalam Islam"
+      "waktu": "Ba'da Shubuh",
+      "pemateri": "Ustadz Bahriawan, MA",
+      "tema": "Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi"
     },
     {
       "hari": "Hari Rabu",
       "tanggal": "30 Desember 2026",
-      "waktu": "Ba'da Shubuh",
-      "pemateri": "Ustadz Bahriawan, MA",
-      "tema": "Syarah Kitab Tauhid karya Muhammad bin Abdul Wahhab At-Tamimi"
+      "waktu": "Ba'da Maghrib",
+      "pemateri": "Ustadz Husni Abadi, SH",
+      "tema": "Hukum Waris dalam Islam"
     }
   ],
   "bankName": "CIMB Niaga Syariah",
