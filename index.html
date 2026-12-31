@@ -3812,18 +3812,18 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
       <div style="background:rgba(0,0,0,0.35); border:1px solid #2e7d32; border-radius:12px; padding:10px; margin-bottom:8px;">
-        <div style="font-size:0.74rem; font-weight:800; color:#facc15; margin-bottom:6px;">Database Kajian Bulanan Otomatis</div>
+        <div style="font-size:0.74rem; font-weight:800; color:#facc15; margin-bottom:6px;">Database Kajian Pekanan Otomatis</div>
         <div class="form-row" style="align-items:end; margin-bottom:0;">
           <div class="form-group" style="margin-bottom:0;">
-            <label>Pilih Bulan &amp; Tahun</label>
-            <input type="month" id="ed-kajian-auto-month" />
+            <label>Pilih Tanggal Pekan (Jum'at)</label>
+            <input type="date" id="ed-kajian-auto-week" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <button type="button" class="btn-secondary" style="margin-top:0;" onclick="generateMonthlyKajianAuto()">📅 Generate Bulan Ini</button>
+            <button type="button" class="btn-secondary" style="margin-top:0;" onclick="generateWeeklyKajianAuto()">📅 Generate Pekan Ini</button>
           </div>
         </div>
         <div style="font-size:0.68rem; color:#cbd5e1; margin-top:6px; line-height:1.35;">
-          Mulai dari <strong>Jum'at Ba'da Maghrib</strong>, tanggal otomatis sesuai pekan (1–5), diurutkan berdasarkan tanggal, waktu sholat &amp; jam (Ba'da Shubuh → Pagi 09.00 → Ba'da Maghrib). Semua kolom memiliki dropdown list dan tetap bisa diedit manual jika pemateri berhalangan.
+          Otomatis membuat jadwal kajian sepekan mulai dari <strong>Jum'at</strong> sampai <strong>Rabu</strong> sesuai pekan (1–5). Data keuangan dan lainnya tidak diubah atau dihapus.
         </div>
       </div>
       <!-- Datalist Dropdown untuk tiap kolom kajian -->
@@ -5100,9 +5100,46 @@ Info : MCIP Bali - Pak Haskoro</textarea>
     });
 
     const active = sortKajianEntries(entries.filter(e => !e.isPast));
+
+    // Batasi tampilan beranda hanya sepekan (Jum'at s/d Rabu)
+    const dated = active.filter(e => e.start);
+    let weekly = active;
+    if (dated.length > 0) {
+      const anchorEntry = dated.find(e => e.isOngoing) || dated[0];
+      const anchorDate = new Date(anchorEntry.start.getFullYear(), anchorEntry.start.getMonth(), anchorEntry.start.getDate());
+      const dow = anchorDate.getDay(); // 0=Ahad..5=Jum'at..6=Sabtu
+      const daysSinceFriday = (dow - 5 + 7) % 7;
+      const fridayStart = new Date(anchorDate);
+      fridayStart.setDate(anchorDate.getDate() - daysSinceFriday);
+      fridayStart.setHours(0, 0, 0, 0);
+
+      const wednesdayEnd = new Date(fridayStart);
+      wednesdayEnd.setDate(fridayStart.getDate() + 5); // Jum'at + 5 hari = Rabu
+      wednesdayEnd.setHours(23, 59, 59, 999);
+
+      weekly = active.filter(e => {
+        if (!e.start) return false;
+        const t = e.start.getTime();
+        return t >= fridayStart.getTime() && t <= wednesdayEnd.getTime();
+      });
+
+      // Jika semua kajian pekan ini sudah lewat, tampilkan pekan Jum'at–Rabu berikutnya
+      if (!weekly.length) {
+        const nextFriday = new Date(dated[0].start.getFullYear(), dated[0].start.getMonth(), dated[0].start.getDate());
+        const nDow = nextFriday.getDay();
+        const nDaysSinceFri = (nDow - 5 + 7) % 7;
+        nextFriday.setDate(nextFriday.getDate() - nDaysSinceFri);
+        nextFriday.setHours(0, 0, 0, 0);
+        const nextWed = new Date(nextFriday);
+        nextWed.setDate(nextFriday.getDate() + 5);
+        nextWed.setHours(23, 59, 59, 999);
+        weekly = active.filter(e => e.start && e.start.getTime() >= nextFriday.getTime() && e.start.getTime() <= nextWed.getTime());
+      }
+    }
+
     let nextIdx = -1;
     let minDiff = Infinity;
-    for (const e of active) {
+    for (const e of weekly) {
       if (!e.isOngoing && e.start) {
         const diff = e.start.getTime() - nowMs;
         if (diff >= 0 && diff < minDiff) {
@@ -5112,11 +5149,11 @@ Info : MCIP Bali - Pak Haskoro</textarea>
       }
     }
     if (nextIdx === -1) {
-      const fallback = active.find(e => !e.isOngoing);
+      const fallback = weekly.find(e => !e.isOngoing);
       if (fallback) nextIdx = fallback.idx;
     }
 
-    return active.map(e => ({
+    return weekly.map(e => ({
       ...e.item,
       isOngoing: e.isOngoing,
       isNext: !e.isOngoing && e.idx === nextIdx
@@ -5811,6 +5848,15 @@ Info : MCIP Bali - Pak Haskoro</textarea>
       .replace(/"/g, "&quot;");
   }
 
+  function escapeAttr(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
   function openPasswordModal() {
     closeAllModals();
     document.getElementById("adminPasswordInput").value = "";
@@ -5826,7 +5872,13 @@ Info : MCIP Bali - Pak Haskoro</textarea>
   function verifyPassword() {
     const input = document.getElementById("adminPasswordInput").value;
     if (input === ADMIN_PASS) {
-      openEditModal();
+      try {
+        openEditModal();
+      } catch (err) {
+        closeAllModals();
+        const em = document.getElementById("editModal");
+        if (em) em.classList.add("active");
+      }
     } else {
       document.getElementById("passwordError").style.display = "block";
     }
@@ -5975,44 +6027,126 @@ Info : MCIP Bali - Pak Haskoro</textarea>
     return allItems;
   }
 
-  function generateMonthlyKajianAuto() {
-    const inp = document.getElementById("ed-kajian-auto-month");
-    let year, monthIndex;
-    if (inp && inp.value) {
-      const parts = inp.value.split("-");
-      year = parseInt(parts[0], 10);
-      monthIndex = parseInt(parts[1], 10) - 1;
-    } else {
-      const now = new Date();
-      year = now.getFullYear();
-      monthIndex = now.getMonth();
-      if (inp) inp.value = year + "-" + String(monthIndex + 1).padStart(2, "0");
+  const KAJIAN_PEMATERI_TEMA_DB = {
+    "Ustadz Irfan El Jawas, LC": "Kajian Fiqih Muamalah, Kitab Fiqih Manhaji",
+    "Ustadz Zainuddin Mudaham, LC": "Kajian Kitab Fiqhul Muyassar",
+    "Ustadz Agus Salim, S.Pd.I": "Kitab Minhajul Muslim, Karya Syaikh Abu Bakar Jabir Al Jaza'iri",
+    "Ustadz Nur Asyur Satta": "Kajian Parenting",
+    "Ustadz H. Anang Setiono, SE": "Sirah Para Sahabat Nabi",
+    "Ustadz Wayan Sahdan, BA, M.Pd.I": "Pembahasan Tafsir Qur'an",
+    "Ustadz DR. Fauzi Basulthana, Lc, M.Pd.I": "Kajian Umum",
+    "Ustadz Hasan Basri, SE, MBA": "Kajian Umum",
+    "Ustadz M Saknan, Lc": "Kajian Umum",
+    "Ustadz Syahrullah Hamid, S.Pd.I": "Kitab Mukhtashor Minhajul Qashidin, Karya Imam Ibnu Qudamah Al Maqdisi",
+    "Ustadz Heri Hariadi, Lc": "Fiqih Sunnah karya Sayyid Sabiq",
+    "Ustadz M. Anwar, M.Pd.I": "Grand MBA Pembahasan Tafsir Qur'an",
+    "Ustadz Bahriawan, MA": "Syarah Kitab Tauhid karya Muhammad bin Abdul Wahab bin sulaiman At Tamimi",
+    "Ustadz Husni Abadi, SH": "Hukum Waris dalam Islam",
+    "Ustadz Uji Efendi, BA": "Kitab Hadist Arba'in, Karya Imam Nawawi"
+};
+
+  const KAJIAN_HARI_OPTIONS = [
+    "Hari Ahad",
+    "Hari Senin",
+    "Hari Selasa",
+    "Hari Rabu",
+    "Hari Kamis",
+    "Hari Jum'at",
+    "Hari Sabtu"
+  ];
+
+  const KAJIAN_WAKTU_OPTIONS = [
+    "Ba'da Shubuh",
+    "Pagi pkl 09.00 - 11.00 WITA",
+    "Ba'da Dzuhur",
+    "Ba'da Ashar",
+    "Ba'da Maghrib",
+    "Ba'da Isya"
+  ];
+
+  function parseTanggalToISO(tglStr) {
+    const s = String(tglStr || "").replace(/^•\s*/, "").trim();
+    const m = s.match(/(\d{1,2})\s+([A-Za-zÀ-ÿ]+)\s+(\d{4})/);
+    if (!m) return "";
+    const day = String(parseInt(m[1], 10)).padStart(2, "0");
+    const monKey = m[2].toLowerCase();
+    const monthMap = {
+      januari: "01", februari: "02", maret: "03", april: "04", mei: "05", juni: "06",
+      juli: "07", agustus: "08", september: "09", oktober: "10", november: "11", desember: "12"
+    };
+    const mon = monthMap[monKey];
+    if (!mon) return "";
+    return `${m[3]}-${mon}-${day}`;
+  }
+
+  function formatISOToTanggalID(isoStr) {
+    const m = String(isoStr || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return "";
+    const year = parseInt(m[1], 10);
+    const monIdx = parseInt(m[2], 10) - 1;
+    const day = parseInt(m[3], 10);
+    const monthNames = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+    if (monIdx < 0 || monIdx > 11) return "";
+    return `${day} ${monthNames[monIdx]} ${year}`;
+  }
+
+  function onKajianPemateriSelect(idx, val) {
+    if (!tempKajianEditor[idx]) return;
+    tempKajianEditor[idx].pemateri = val;
+    const card = document.querySelectorAll("#ed-kajian-list .ed-kajian-card")[idx];
+    if (card) {
+      const pemInput = card.querySelector(".ed-kajian-pemateri-input");
+      const temaInput = card.querySelector(".ed-kajian-tema-input");
+      if (pemInput) pemInput.value = val;
+      if (val && Object.prototype.hasOwnProperty.call(KAJIAN_PEMATERI_TEMA_DB, val)) {
+        const autoTema = KAJIAN_PEMATERI_TEMA_DB[val];
+        tempKajianEditor[idx].tema = autoTema;
+        if (temaInput) temaInput.value = autoTema;
+      }
     }
-    populateTanggalDatalist(year, monthIndex);
-    tempKajianEditor = buildMonthlyKajian(year, monthIndex);
-    renderKajianEditor();
     autoSaveFromEditor();
   }
 
-  (function initKajianAutoMonthDefault() {
-    const inp = document.getElementById("ed-kajian-auto-month");
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = now.getMonth();
-    if (inp && !inp.value) {
-      inp.value = y + "-" + String(m + 1).padStart(2, "0");
+  function onKajianDatePick(idx, isoVal) {
+    if (!tempKajianEditor[idx]) return;
+    const formatted = formatISOToTanggalID(isoVal);
+    if (!formatted) return;
+    tempKajianEditor[idx].tanggal = formatted;
+    const card = document.querySelectorAll("#ed-kajian-list .ed-kajian-card")[idx];
+    if (card) {
+      const tglInput = card.querySelector(".ed-kajian-tanggal-input");
+      if (tglInput) tglInput.value = formatted;
     }
-    populateTanggalDatalist(y, m);
-  })();
+    autoSaveFromEditor();
+  }
 
-  function renderKajianEditor() {
+  function renderKajianEditorList() {
     const wrap = document.getElementById("ed-kajian-list");
-    if (!tempKajianEditor.length) {
-      wrap.innerHTML = `<div style="font-size:0.76rem;color:#cbd5e1;margin-bottom:8px;">Belum ada jadwal kajian. Klik "+ Tambah Kajian" atau "Generate Bulan Ini".</div>`;
-      return;
-    }
-    wrap.innerHTML = tempKajianEditor.map((item, idx) => `
-      <div class="ed-kajian-card">
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    const pemateriNames = Object.keys(KAJIAN_PEMATERI_TEMA_DB);
+
+    tempKajianEditor.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "ed-kajian-card";
+      const isoVal = parseTanggalToISO(item.tanggal);
+      const hariOpts = KAJIAN_HARI_OPTIONS.map(h =>
+        `<option value="${escapeAttr(h)}" ${item.hari === h ? "selected" : ""}>${escapeHtml(h)}</option>`
+      ).join("");
+      const waktuOpts = KAJIAN_WAKTU_OPTIONS.map(w =>
+        `<option value="${escapeAttr(w)}" ${item.waktu === w ? "selected" : ""}>${escapeHtml(w)}</option>`
+      ).join("");
+      const pemOpts = [
+        `<option value="">-- Pilih Pemateri (Otomatis Isi Tema) --</option>`,
+        ...pemateriNames.map(p =>
+          `<option value="${escapeAttr(p)}" ${item.pemateri === p ? "selected" : ""}>${escapeHtml(p)}</option>`
+        )
+      ].join("");
+
+      card.innerHTML = `
         <div class="ed-kajian-head">
           <span>Kajian #${idx + 1}</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(${idx})">Hapus</button>
@@ -6020,29 +6154,133 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         <div class="form-row">
           <div class="form-group">
             <label>Hari</label>
-            <input type="text" list="dl-kajian-hari" value="${escapeHtml(item.hari)}" oninput="tempKajianEditor[${idx}].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at" />
+            <select onchange="tempKajianEditor[${idx}].hari = this.value; autoSaveFromEditor();">
+              ${hariOpts}
+              ${item.hari && !KAJIAN_HARI_OPTIONS.includes(item.hari) ? `<option value="${escapeAttr(item.hari)}" selected>${escapeHtml(item.hari)}</option>` : ""}
+            </select>
           </div>
           <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" list="dl-kajian-tanggal" value="${escapeHtml(item.tanggal || '')}" oninput="tempKajianEditor[${idx}].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026" />
+            <label>Tanggal (Kalender)</label>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <input type="date" value="${escapeAttr(isoVal)}" onchange="onKajianDatePick(${idx}, this.value)" style="width:42px; padding:6px 2px; flex-shrink:0;" title="Pilih dari kalender">
+              <input type="text" class="ed-kajian-tanggal-input" value="${escapeAttr(item.tanggal || "")}" oninput="tempKajianEditor[${idx}].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026" style="flex:1; min-width:0;">
+            </div>
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Waktu</label>
-            <input type="text" list="dl-kajian-waktu" value="${escapeHtml(item.waktu)}" oninput="tempKajianEditor[${idx}].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib" />
+            <select onchange="tempKajianEditor[${idx}].waktu = this.value; autoSaveFromEditor();">
+              ${waktuOpts}
+              ${item.waktu && !KAJIAN_WAKTU_OPTIONS.includes(item.waktu) ? `<option value="${escapeAttr(item.waktu)}" selected>${escapeHtml(item.waktu)}</option>` : ""}
+            </select>
           </div>
           <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" list="dl-kajian-pemateri" value="${escapeHtml(item.pemateri)}" oninput="tempKajianEditor[${idx}].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin" />
+            <label>Pemateri (Dropdown + Edit Manual)</label>
+            <select onchange="onKajianPemateriSelect(${idx}, this.value)" style="margin-bottom:5px;">
+              ${pemOpts}
+            </select>
+            <input type="text" class="ed-kajian-pemateri-input" value="${escapeAttr(item.pemateri || "")}" oninput="tempKajianEditor[${idx}].pemateri = this.value; autoSaveFromEditor();" placeholder="Nama pemateri (bisa diedit)">
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" list="dl-kajian-tema" value="${escapeHtml(item.tema)}" oninput="tempKajianEditor[${idx}].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah" />
+          <label>Tema (Otomatis dari Pemateri + Edit Manual)</label>
+          <input type="text" class="ed-kajian-tema-input" value="${escapeAttr(item.tema || "")}" oninput="tempKajianEditor[${idx}].tema = this.value; autoSaveFromEditor();" placeholder="Tema kajian (bisa diedit)">
         </div>
-      </div>
-    `).join("");
+      `;
+      wrap.appendChild(card);
+    });
+  }
+
+  function generateWeeklyKajianAuto() {
+    const inp = document.getElementById("ed-kajian-auto-week");
+    let baseDate = new Date();
+    if (inp && inp.value) {
+      const p = inp.value.split("-");
+      if (p.length === 3) {
+        baseDate = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      }
+    }
+    baseDate.setHours(0, 0, 0, 0);
+
+    // Cari hari Jum'at untuk awal pekan (Jum'at s/d Rabu)
+    const dowBase = baseDate.getDay(); // 0=Ahad..5=Jum'at..6=Sabtu
+    const fridayStart = new Date(baseDate);
+    if (dowBase === 4) {
+      // Jika Kamis, mulai besok (Jum'at)
+      fridayStart.setDate(baseDate.getDate() + 1);
+    } else if (dowBase !== 5) {
+      const daysSinceFri = (dowBase - 5 + 7) % 7;
+      fridayStart.setDate(baseDate.getDate() - daysSinceFri);
+    }
+
+    const monthNames = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+    const weekOfDay = (d) => Math.floor((d - 1) / 7) + 1;
+    const list = [];
+
+    // 6 hari: Jum'at (0), Sabtu (1), Ahad (2), Senin (3), Selasa (4), Rabu (5)
+    for (let i = 0; i <= 5; i++) {
+      const dt = new Date(fridayStart);
+      dt.setDate(fridayStart.getDate() + i);
+      const d = dt.getDate();
+      const m = dt.getMonth();
+      const y = dt.getFullYear();
+      const dow = dt.getDay();
+      const wk = weekOfDay(d);
+      const tglStr = `${d} ${monthNames[m]} ${y}`;
+
+      if (dow === 5) {
+        if ([1, 3, 5].includes(wk)) {
+          list.push({ hari: "Hari Jum'at", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz Irfan El Jawas, LC", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Irfan El Jawas, LC"] });
+        } else if ([2, 4].includes(wk)) {
+          list.push({ hari: "Hari Jum'at", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz Zainuddin Mudaham, LC", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Zainuddin Mudaham, LC"] });
+        }
+      } else if (dow === 6) {
+        if ([1, 3].includes(wk)) {
+          list.push({ hari: "Hari Sabtu", tanggal: tglStr, waktu: "Ba'da Shubuh", pemateri: "Ustadz Agus Salim, S.Pd.I", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Agus Salim, S.Pd.I"] });
+        } else if ([2, 4].includes(wk)) {
+          list.push({ hari: "Hari Sabtu", tanggal: tglStr, waktu: "Ba'da Shubuh", pemateri: "Ustadz Nur Asyur Satta", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Nur Asyur Satta"] });
+        }
+        list.push({ hari: "Hari Sabtu", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz H. Anang Setiono, SE", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz H. Anang Setiono, SE"] });
+      } else if (dow === 0) {
+        if (wk === 1) {
+          list.push({ hari: "Hari Ahad", tanggal: tglStr, waktu: "Ba'da Shubuh", pemateri: "Ustadz Wayan Sahdan, BA, M.Pd.I", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Wayan Sahdan, BA, M.Pd.I"] });
+        } else if (wk === 2) {
+          list.push({ hari: "Hari Ahad", tanggal: tglStr, waktu: "Ba'da Shubuh", pemateri: "Ustadz DR. Fauzi Basulthana, Lc, M.Pd.I", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz DR. Fauzi Basulthana, Lc, M.Pd.I"] });
+        } else if (wk === 3) {
+          list.push({ hari: "Hari Ahad", tanggal: tglStr, waktu: "Ba'da Shubuh", pemateri: "Ustadz Hasan Basri, SE, MBA", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Hasan Basri, SE, MBA"] });
+        } else if (wk === 4) {
+          list.push({ hari: "Hari Ahad", tanggal: tglStr, waktu: "Ba'da Shubuh", pemateri: "Ustadz M Saknan, Lc", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz M Saknan, Lc"] });
+        }
+        list.push({ hari: "Hari Ahad", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz Syahrullah Hamid, S.Pd.I", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Syahrullah Hamid, S.Pd.I"] });
+      } else if (dow === 2) {
+        if ([1, 3].includes(wk)) {
+          list.push({ hari: "Hari Selasa", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz Heri Hariadi, Lc", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Heri Hariadi, Lc"] });
+        } else if ([2, 4].includes(wk)) {
+          list.push({ hari: "Hari Selasa", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz M. Anwar, M.Pd.I", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz M. Anwar, M.Pd.I"] });
+        }
+      } else if (dow === 3) {
+        if ([1, 3, 5].includes(wk)) {
+          list.push({ hari: "Hari Rabu", tanggal: tglStr, waktu: "Ba'da Shubuh", pemateri: "Ustadz Bahriawan, MA", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Bahriawan, MA"] });
+        }
+        if ([1, 3].includes(wk)) {
+          list.push({ hari: "Hari Rabu", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz Husni Abadi, SH", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Husni Abadi, SH"] });
+        } else if ([2, 4].includes(wk)) {
+          list.push({ hari: "Hari Rabu", tanggal: tglStr, waktu: "Ba'da Maghrib", pemateri: "Ustadz Uji Efendi, BA", tema: KAJIAN_PEMATERI_TEMA_DB["Ustadz Uji Efendi, BA"] });
+        }
+      }
+    }
+
+    tempKajianEditor = sortKajianArray(list);
+    renderKajianEditorList();
+    autoSaveFromEditor();
+  }
+
+  function generateMonthlyKajianAuto() {
+    generateWeeklyKajianAuto();
   }
 
   function addKajianRowEditor() {
@@ -6123,6 +6361,7 @@ Info : MCIP Bali - Pak Haskoro</textarea>
     document.getElementById("ed-bukber").value = appData.bukber;
     document.getElementById("ed-live-url").value = appData.liveUrl;
     document.getElementById("ed-wa").value = appData.wa;
+    renderKajianEditorList();
     document.getElementById("editModal").classList.add("active");
 
     if (pendingScrollToProgram) {
