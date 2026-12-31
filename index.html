@@ -2691,12 +2691,29 @@
       <span>Jadwal Kajian Sepekan</span>
     </div>
     <div class="kajian-list" id="ui-kajian-home-list">
-      <div class="kajian-item upcoming-highlight">
-        <div class="kajian-item-head">
+      <div class="kajian-itemupcoming-highlight">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item">
+    
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Jum'at</span>
             <span class="kajian-tanggal"> • 1 Januari 2027</span>
-            <span class="kajian-badge-next">Akan Datang</span>
+            
           </div>
           <span class="kajian-waktu">Ba'da Maghrib</span>
         </div>
@@ -2706,8 +2723,7 @@
         </div>
       </div>
     
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Sabtu</span>
             <span class="kajian-tanggal"> • 2 Januari 2027</span>
@@ -2721,8 +2737,7 @@
         </div>
       </div>
     
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Sabtu</span>
             <span class="kajian-tanggal"> • 2 Januari 2027</span>
@@ -2736,8 +2751,7 @@
         </div>
       </div>
     
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Ahad</span>
             <span class="kajian-tanggal"> • 3 Januari 2027</span>
@@ -2751,23 +2765,7 @@
         </div>
       </div>
     
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
-          <div>
-            <span class="kajian-hari">Hari Ahad</span>
-            <span class="kajian-tanggal"> • 3 Januari 2027</span>
-            
-          </div>
-          <span class="kajian-waktu">Ba'da Maghrib</span>
-        </div>
-        <div class="kajian-meta">
-          <strong>Pemateri:</strong> Ust. Syahrullah Hamid S.Pd.I<br>
-          <strong>Tema:</strong> Kitab Mukhtashor Minhajul Qashidin, Karya Imam Ibnu Qudamah Al Maqdisi
-        </div>
-      </div>
-    
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Ahad</span>
             <span class="kajian-tanggal"> • 3 Januari 2027</span>
@@ -2781,8 +2779,21 @@
         </div>
       </div>
     
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
+      <div class="kajian-item-head">
+          <div>
+            <span class="kajian-hari">Hari Ahad</span>
+            <span class="kajian-tanggal"> • 3 Januari 2027</span>
+            
+          </div>
+          <span class="kajian-waktu">Ba'da Maghrib</span>
+        </div>
+        <div class="kajian-meta">
+          <strong>Pemateri:</strong> Ust. Syahrullah Hamid S.Pd.I<br>
+          <strong>Tema:</strong> Kitab Mukhtashor Minhajul Qashidin, Karya Imam Ibnu Qudamah Al Maqdisi
+        </div>
+      </div>
+    
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Selasa</span>
             <span class="kajian-tanggal"> • 5 Januari 2027</span>
@@ -2796,8 +2807,7 @@
         </div>
       </div>
     
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Rabu</span>
             <span class="kajian-tanggal"> • 6 Januari 2027</span>
@@ -2811,8 +2821,7 @@
         </div>
       </div>
     
-      <div class="kajian-item ">
-        <div class="kajian-item-head">
+      <div class="kajian-item-head">
           <div>
             <span class="kajian-hari">Hari Rabu</span>
             <span class="kajian-tanggal"> • 6 Januari 2027</span>
@@ -2826,6 +2835,7 @@
         </div>
       </div>
     </div>
+    
   </div>
 
   <!-- Menu Info Ramadhan 1448 H -->
@@ -3796,11 +3806,80 @@ Info : MCIP Bali - Pak Haskoro</textarea>
 
       <div class="section-title" style="margin-top:8px;">
         <span>Jadwal Kajian Sepekan</span>
-        <button type="button" class="pill-btn active" onclick="addKajianRowEditor()">+ Tambah Kajian</button>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="pill-btn" onclick="sortKajianEditorAuto()">↕ Urutkan</button>
+          <button type="button" class="pill-btn active" onclick="addKajianRowEditor()">+ Tambah Kajian</button>
+        </div>
       </div>
+      <div style="background:rgba(0,0,0,0.35); border:1px solid #2e7d32; border-radius:12px; padding:10px; margin-bottom:8px;">
+        <div style="font-size:0.74rem; font-weight:800; color:#facc15; margin-bottom:6px;">Database Kajian Bulanan Otomatis</div>
+        <div class="form-row" style="align-items:end; margin-bottom:0;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Pilih Bulan &amp; Tahun</label>
+            <input type="month" id="ed-kajian-auto-month" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <button type="button" class="btn-secondary" style="margin-top:0;" onclick="generateMonthlyKajianAuto()">📅 Generate Bulan Ini</button>
+          </div>
+        </div>
+        <div style="font-size:0.68rem; color:#cbd5e1; margin-top:6px; line-height:1.35;">
+          Mulai dari <strong>Jum'at Ba'da Maghrib</strong>, tanggal otomatis sesuai pekan (1–5), diurutkan berdasarkan tanggal, waktu sholat &amp; jam (Ba'da Shubuh → Pagi 09.00 → Ba'da Maghrib). Semua kolom memiliki dropdown list dan tetap bisa diedit manual jika pemateri berhalangan.
+        </div>
+      </div>
+      <!-- Datalist Dropdown untuk tiap kolom kajian -->
+      <datalist id="dl-kajian-hari">
+        <option value="Hari Jum'at"></option>
+        <option value="Hari Sabtu"></option>
+        <option value="Hari Ahad"></option>
+        <option value="Hari Senin"></option>
+        <option value="Hari Selasa"></option>
+        <option value="Hari Rabu"></option>
+        <option value="Hari Kamis"></option>
+      </datalist>
+      <datalist id="dl-kajian-tanggal"></datalist>
+      <datalist id="dl-kajian-waktu">
+        <option value="Ba'da Shubuh"></option>
+        <option value="Pagi pkl 09.00 - 11.00 WITA"></option>
+        <option value="Ba'da Dzuhur"></option>
+        <option value="Ba'da Ashar"></option>
+        <option value="Ba'da Maghrib"></option>
+        <option value="Ba'da Isya"></option>
+      </datalist>
+      <datalist id="dl-kajian-pemateri">
+        <option value="Ustadz Irfan El Jawas, LC"></option>
+        <option value="Ustadz Zainuddin Mudaham, LC"></option>
+        <option value="Ustadz Agus Salim, S.Pd.I"></option>
+        <option value="Ustadz Nur Asyur Satta"></option>
+        <option value="Ustadz H. Anang Setiono, SE"></option>
+        <option value="Ustadz Wayan Sahdan, BA, M.Pd.I"></option>
+        <option value="Ustadz DR. Fauzi Basulthana, Lc, M.Pd.I"></option>
+        <option value="Ustadz Hasan Basri, SE, MBA"></option>
+        <option value="Ustadz M Saknan, Lc"></option>
+        <option value="Ustadz Syahrullah Hamid, S.Pd.I"></option>
+        <option value="Ustadz Heri Hariadi, Lc"></option>
+        <option value="Ustadz M. Anwar, M.Pd.I"></option>
+        <option value="Ustadz Bahriawan, MA"></option>
+        <option value="Ustadz Husni Abadi, SH"></option>
+        <option value="Ustadz Uji Efendi, BA"></option>
+      </datalist>
+      <datalist id="dl-kajian-tema">
+        <option value="Kajian Fiqih Muamalah, Kitab Fiqih Manhaji"></option>
+        <option value="Kajian Kitab Fiqhul Muyassar"></option>
+        <option value="Kitab Minhajul Muslim, Karya Syaikh Abu Bakar Jabir Al Jaza'iri"></option>
+        <option value="Kajian Parenting"></option>
+        <option value="Sirah Para Sahabat Nabi"></option>
+        <option value="Pembahasan Tafsir Qur'an"></option>
+        <option value="Kajian Umum"></option>
+        <option value="Kitab Mukhtashor Minhajul Qashidin, Karya Imam Ibnu Qudamah Al Maqdisi"></option>
+        <option value="Fiqih Sunnah karya Sayyid Sabiq"></option>
+        <option value="Grand MBA Pembahasan Tafsir Qur'an"></option>
+        <option value="Syarah Kitab Tauhid karya Muhammad bin Abdul Wahab bin sulaiman At Tamimi"></option>
+        <option value="Hukum Waris dalam Islam"></option>
+        <option value="Kitab Hadist Arba'in, Karya Imam Nawawi"></option>
+        <option value="Fiqih Ibadah"></option>
+      </datalist>
       <div id="ed-kajian-list">
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #1</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(0)">Hapus</button>
         </div>
@@ -3830,8 +3909,7 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #2</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(1)">Hapus</button>
         </div>
@@ -3861,8 +3939,7 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #3</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(2)">Hapus</button>
         </div>
@@ -3892,8 +3969,7 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #4</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(3)">Hapus</button>
         </div>
@@ -3923,40 +3999,8 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #5</span>
-          <button type="button" class="btn-del" onclick="removeKajianRowEditor(4)">Hapus</button>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Hari</label>
-            <input type="text" value="Hari Ahad" oninput="tempKajianEditor[4].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
-          </div>
-          <div class="form-group">
-            <label>Tanggal</label>
-            <input type="text" value="3 Januari 2027" oninput="tempKajianEditor[4].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label>Waktu</label>
-            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[4].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
-          </div>
-          <div class="form-group">
-            <label>Pemateri</label>
-            <input type="text" value="Ust. Syahrullah Hamid S.Pd.I" oninput="tempKajianEditor[4].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
-          </div>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label>Tema</label>
-          <input type="text" value="Kitab Mukhtashor Minhajul Qashidin, Karya Imam Ibnu Qudamah Al Maqdisi" oninput="tempKajianEditor[4].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
-        </div>
-      </div>
-    
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
-          <span>Kajian #6</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(5)">Hapus</button>
         </div>
         <div class="form-row">
@@ -3985,8 +4029,37 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
+          <span>Kajian #6</span>
+          <button type="button" class="btn-del" onclick="removeKajianRowEditor(4)">Hapus</button>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hari</label>
+            <input type="text" value="Hari Ahad" oninput="tempKajianEditor[4].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at">
+          </div>
+          <div class="form-group">
+            <label>Tanggal</label>
+            <input type="text" value="3 Januari 2027" oninput="tempKajianEditor[4].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Waktu</label>
+            <input type="text" value="Ba'da Maghrib" oninput="tempKajianEditor[4].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib">
+          </div>
+          <div class="form-group">
+            <label>Pemateri</label>
+            <input type="text" value="Ust. Syahrullah Hamid S.Pd.I" oninput="tempKajianEditor[4].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Tema</label>
+          <input type="text" value="Kitab Mukhtashor Minhajul Qashidin, Karya Imam Ibnu Qudamah Al Maqdisi" oninput="tempKajianEditor[4].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah">
+        </div>
+      </div>
+    
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #7</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(6)">Hapus</button>
         </div>
@@ -4016,8 +4089,7 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #8</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(7)">Hapus</button>
         </div>
@@ -4047,8 +4119,7 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     
-      <div class="ed-kajian-card">
-        <div class="ed-kajian-head">
+      <div class="ed-kajian-card"><div class="ed-kajian-head">
           <span>Kajian #9</span>
           <button type="button" class="btn-del" onclick="removeKajianRowEditor(8)">Hapus</button>
         </div>
@@ -4078,6 +4149,7 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         </div>
       </div>
     </div>
+    
 
       <div class="section-title" style="margin-top:8px;"><span>Laporan Keuangan</span></div>
       <div class="form-row">
@@ -4997,6 +5069,12 @@ Info : MCIP Bali - Pak Haskoro</textarea>
     } else if (w.includes("isya")) {
       start = toDate(getCorrectedPrayerTime("Isya"), 0);
       end = toDate(getCorrectedPrayerTime("Isya"), 90);
+    } else if (w.includes("pagi") || w.includes("09.00") || w.includes("09:00") || w.includes("dhuha")) {
+      const hm = w.match(/(\d{1,2})[.:](\d{2})/);
+      const sh = hm ? Number(hm[1]) : 9;
+      const sm = hm ? Number(hm[2]) : 0;
+      start = new Date(year, month, day, sh, sm, 0);
+      end = new Date(year, month, day, sh + 2, sm, 0);
     } else {
       start = new Date(year, month, day, 19, 0, 0);
       end = new Date(year, month, day, 20, 30, 0);
@@ -5790,10 +5868,147 @@ Info : MCIP Bali - Pak Haskoro</textarea>
     autoSaveFromEditor();
   }
 
+  // Database Kajian Bulanan Otomatis (mulai Jum'at Ba'da Maghrib, tetap bisa diedit manual)
+  const MONTHLY_KAJIAN_RULES = [
+    { day: 5, hari: "Hari Jum'at", weeks: [1, 3, 5], waktu: "Ba'da Maghrib", pemateri: "Ustadz Irfan El Jawas, LC", tema: "Kajian Fiqih Muamalah, Kitab Fiqih Manhaji" },
+    { day: 5, hari: "Hari Jum'at", weeks: [2, 4], waktu: "Ba'da Maghrib", pemateri: "Ustadz Zainuddin Mudaham, LC", tema: "Kajian Kitab Fiqhul Muyassar" },
+    { day: 6, hari: "Hari Sabtu", weeks: [1, 3], waktu: "Ba'da Shubuh", pemateri: "Ustadz Agus Salim, S.Pd.I", tema: "Kitab Minhajul Muslim, Karya Syaikh Abu Bakar Jabir Al Jaza'iri" },
+    { day: 6, hari: "Hari Sabtu", weeks: [2, 4], waktu: "Ba'da Shubuh", pemateri: "Ustadz Nur Asyur Satta", tema: "Kajian Parenting" },
+    { day: 6, hari: "Hari Sabtu", weeks: [1, 2, 3, 4, 5], waktu: "Ba'da Maghrib", pemateri: "Ustadz H. Anang Setiono, SE", tema: "Sirah Para Sahabat Nabi" },
+    { day: 0, hari: "Hari Ahad", weeks: [1], waktu: "Ba'da Shubuh", pemateri: "Ustadz Wayan Sahdan, BA, M.Pd.I", tema: "Pembahasan Tafsir Qur'an" },
+    { day: 0, hari: "Hari Ahad", weeks: [2], waktu: "Ba'da Shubuh", pemateri: "Ustadz DR. Fauzi Basulthana, Lc, M.Pd.I", tema: "Kajian Umum" },
+    { day: 0, hari: "Hari Ahad", weeks: [3], waktu: "Ba'da Shubuh", pemateri: "Ustadz Hasan Basri, SE, MBA", tema: "Kajian Umum" },
+    { day: 0, hari: "Hari Ahad", weeks: [4], waktu: "Ba'da Shubuh", pemateri: "Ustadz M Saknan, Lc", tema: "Kajian Umum" },
+    { day: 0, hari: "Hari Ahad", weeks: [1, 2, 3, 4, 5], waktu: "Ba'da Maghrib", pemateri: "Ustadz Syahrullah Hamid, S.Pd.I", tema: "Kitab Mukhtashor Minhajul Qashidin, Karya Imam Ibnu Qudamah Al Maqdisi" },
+    { day: 2, hari: "Hari Selasa", weeks: [1, 3], waktu: "Ba'da Maghrib", pemateri: "Ustadz Heri Hariadi, Lc", tema: "Fiqih Sunnah karya Sayyid Sabiq" },
+    { day: 2, hari: "Hari Selasa", weeks: [2, 4], waktu: "Ba'da Maghrib", pemateri: "Ustadz M. Anwar, M.Pd.I", tema: "Grand MBA Pembahasan Tafsir Qur'an" },
+    { day: 3, hari: "Hari Rabu", weeks: [1, 3, 5], waktu: "Ba'da Shubuh", pemateri: "Ustadz Bahriawan, MA", tema: "Syarah Kitab Tauhid karya Muhammad bin Abdul Wahab bin sulaiman At Tamimi" },
+    { day: 3, hari: "Hari Rabu", weeks: [1, 3], waktu: "Ba'da Maghrib", pemateri: "Ustadz Husni Abadi, SH", tema: "Hukum Waris dalam Islam" },
+    { day: 3, hari: "Hari Rabu", weeks: [2, 4], waktu: "Ba'da Maghrib", pemateri: "Ustadz Uji Efendi, BA", tema: "Kitab Hadist Arba'in, Karya Imam Nawawi" }
+  ];
+
+  const BULAN_INDO_LIST = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+  function parseIndoDateToTs(str) {
+    if (!str) return 9999999999999;
+    const m = str.trim().match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+    if (!m) return 9999999999999;
+    const day = parseInt(m[1], 10);
+    const monIdx = BULAN_INDO_LIST.findIndex(b => b.toLowerCase() === m[2].toLowerCase());
+    const year = parseInt(m[3], 10);
+    if (monIdx === -1) return 9999999999999;
+    return new Date(year, monIdx, day).getTime();
+  }
+
+  function waktuSortKey(w) {
+    const t = (w || "").toLowerCase();
+    // Urutan: Ba'da Shubuh (04.xx) -> Pagi / 09.00 WITA -> Dzuhur -> Ashar -> Maghrib -> Isya
+    if (t.includes("shubuh") || t.includes("subuh")) return 100;
+    if (t.includes("pagi") || t.includes("dhuha")) {
+      const hm = t.match(/(\d{1,2})[.:](\d{2})/);
+      return hm ? 200 + parseInt(hm[1], 10) * 0.01 : 209;
+    }
+    if (t.includes("dzuhur") || t.includes("zuhur")) return 300;
+    if (t.includes("ashar")) return 400;
+    if (t.includes("maghrib")) return 500;
+    if (t.includes("isya")) return 600;
+    const hm = t.match(/(\d{1,2})[.:](\d{2})/);
+    return hm ? 250 + parseInt(hm[1], 10) * 0.01 : 900;
+  }
+
+  function sortKajianArray(arr) {
+    arr.sort((a, b) => {
+      const ta = parseIndoDateToTs(a.tanggal);
+      const tb = parseIndoDateToTs(b.tanggal);
+      if (ta !== tb) return ta - tb;
+      return waktuSortKey(a.waktu) - waktuSortKey(b.waktu);
+    });
+    return arr;
+  }
+
+  function sortKajianEditorAuto() {
+    sortKajianArray(tempKajianEditor);
+    renderKajianEditor();
+    autoSaveFromEditor();
+  }
+
+  function populateTanggalDatalist(year, monthIndex) {
+    const dl = document.getElementById("dl-kajian-tanggal");
+    if (!dl) return;
+    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+    let html = "";
+    for (let d = 1; d <= daysInMonth; d++) {
+      html += `<option value="${d} ${BULAN_INDO_LIST[monthIndex]} ${year}"></option>`;
+    }
+    dl.innerHTML = html;
+  }
+
+  function buildMonthlyKajian(year, monthIndex) {
+    const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
+    const weekCounts = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    const allItems = [];
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(year, monthIndex, d);
+      const dow = dt.getDay();
+      weekCounts[dow] += 1;
+      const weekNum = weekCounts[dow];
+      const matches = MONTHLY_KAJIAN_RULES.filter(r => r.day === dow && r.weeks.includes(weekNum));
+      const tglStr = d + " " + BULAN_INDO_LIST[monthIndex] + " " + year;
+      matches.forEach(r => {
+        allItems.push({
+          hari: r.hari,
+          tanggal: tglStr,
+          waktu: r.waktu,
+          pemateri: r.pemateri,
+          tema: r.tema
+        });
+      });
+    }
+    sortKajianArray(allItems);
+    // Mulai urutan dari hari Jum'at Ba'da Maghrib pertama pada bulan tersebut
+    const firstFridayIdx = allItems.findIndex(it =>
+      it.hari.toLowerCase().includes("jum") && it.waktu.toLowerCase().includes("maghrib")
+    );
+    if (firstFridayIdx > 0) {
+      return allItems.slice(firstFridayIdx);
+    }
+    return allItems;
+  }
+
+  function generateMonthlyKajianAuto() {
+    const inp = document.getElementById("ed-kajian-auto-month");
+    let year, monthIndex;
+    if (inp && inp.value) {
+      const parts = inp.value.split("-");
+      year = parseInt(parts[0], 10);
+      monthIndex = parseInt(parts[1], 10) - 1;
+    } else {
+      const now = new Date();
+      year = now.getFullYear();
+      monthIndex = now.getMonth();
+      if (inp) inp.value = year + "-" + String(monthIndex + 1).padStart(2, "0");
+    }
+    populateTanggalDatalist(year, monthIndex);
+    tempKajianEditor = buildMonthlyKajian(year, monthIndex);
+    renderKajianEditor();
+    autoSaveFromEditor();
+  }
+
+  (function initKajianAutoMonthDefault() {
+    const inp = document.getElementById("ed-kajian-auto-month");
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    if (inp && !inp.value) {
+      inp.value = y + "-" + String(m + 1).padStart(2, "0");
+    }
+    populateTanggalDatalist(y, m);
+  })();
+
   function renderKajianEditor() {
     const wrap = document.getElementById("ed-kajian-list");
     if (!tempKajianEditor.length) {
-      wrap.innerHTML = `<div style="font-size:0.76rem;color:#cbd5e1;margin-bottom:8px;">Belum ada jadwal kajian. Klik "+ Tambah Kajian".</div>`;
+      wrap.innerHTML = `<div style="font-size:0.76rem;color:#cbd5e1;margin-bottom:8px;">Belum ada jadwal kajian. Klik "+ Tambah Kajian" atau "Generate Bulan Ini".</div>`;
       return;
     }
     wrap.innerHTML = tempKajianEditor.map((item, idx) => `
@@ -5805,26 +6020,26 @@ Info : MCIP Bali - Pak Haskoro</textarea>
         <div class="form-row">
           <div class="form-group">
             <label>Hari</label>
-            <input type="text" value="${escapeHtml(item.hari)}" oninput="tempKajianEditor[${idx}].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at" />
+            <input type="text" list="dl-kajian-hari" value="${escapeHtml(item.hari)}" oninput="tempKajianEditor[${idx}].hari = this.value; autoSaveFromEditor();" placeholder="Hari Jum'at" />
           </div>
           <div class="form-group">
             <label>Tanggal</label>
-            <input type="text" value="${escapeHtml(item.tanggal || '')}" oninput="tempKajianEditor[${idx}].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026" />
+            <input type="text" list="dl-kajian-tanggal" value="${escapeHtml(item.tanggal || '')}" oninput="tempKajianEditor[${idx}].tanggal = this.value; autoSaveFromEditor();" placeholder="25 Desember 2026" />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label>Waktu</label>
-            <input type="text" value="${escapeHtml(item.waktu)}" oninput="tempKajianEditor[${idx}].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib" />
+            <input type="text" list="dl-kajian-waktu" value="${escapeHtml(item.waktu)}" oninput="tempKajianEditor[${idx}].waktu = this.value; autoSaveFromEditor();" placeholder="Ba'da Maghrib" />
           </div>
           <div class="form-group">
             <label>Pemateri</label>
-            <input type="text" value="${escapeHtml(item.pemateri)}" oninput="tempKajianEditor[${idx}].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin" />
+            <input type="text" list="dl-kajian-pemateri" value="${escapeHtml(item.pemateri)}" oninput="tempKajianEditor[${idx}].pemateri = this.value; autoSaveFromEditor();" placeholder="Ustadz Arifin" />
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
           <label>Tema</label>
-          <input type="text" value="${escapeHtml(item.tema)}" oninput="tempKajianEditor[${idx}].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah" />
+          <input type="text" list="dl-kajian-tema" value="${escapeHtml(item.tema)}" oninput="tempKajianEditor[${idx}].tema = this.value; autoSaveFromEditor();" placeholder="Sirah Nabawiyah" />
         </div>
       </div>
     `).join("");
